@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio interattivo sulla logica booleana.">
+  <title>Logica booleana con interruttori</title>
+  <style>
+    :root { --paper:#fff; --ink:#17212b; --muted:#4a5a68; --rule:#aab5be; --wire:#22313d; --active:#08734a; --lamp:#ffd166; --focus:#005fcc; }
+    * { box-sizing:border-box; }
+    html { background:var(--paper); scroll-behavior:smooth; }
+    body { min-width:320px; margin:0; color:var(--ink); background:var(--paper); font:17px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button { font:inherit; }
+    button:focus-visible, .switch:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    .skip { position:fixed; top:8px; left:8px; z-index:10; padding:8px 12px; color:#fff; background:var(--focus); transform:translateY(-160%); }
+    .skip:focus { transform:translateY(0); }
+    main { width:min(1040px,calc(100% - 32px)); margin:0 auto; padding:56px 0 80px; }
+    h1,h2,p { margin-top:0; }
+    h1 { max-width:20ch; margin-bottom:48px; font:500 clamp(2.35rem,7vw,4.5rem)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.04em; }
+    h2 { margin-bottom:8px; font:500 clamp(1.8rem,4vw,2.7rem)/1.1 Georgia,"Times New Roman",serif; }
+    section { padding:42px 0 48px; border-top:1px solid var(--rule); }
+    .head { display:flex; align-items:start; justify-content:space-between; gap:20px; margin-bottom:28px; }
+    .formula { margin:0; color:var(--muted); font:1.15rem/1.5 Georgia,"Times New Roman",serif; }
+    .explain,.close { min-width:44px; min-height:44px; padding:8px 13px; border:1px solid var(--ink); border-radius:0; color:var(--ink); background:transparent; cursor:pointer; }
+    .explain:hover,.explain:active,.close { color:#fff; background:var(--ink); }
+    .diagram { max-width:920px; margin:auto; }
+    svg { display:block; width:100%; height:auto; overflow:visible; }
+    .wire { fill:none; stroke:var(--wire); stroke-width:6; transition:stroke .18s ease; }
+    .wire.live { stroke:var(--active); }
+    .switch { cursor:pointer; touch-action:manipulation; }
+    .switch circle,.terminal,.lamp-glass,.lamp-base { fill:var(--paper); stroke:var(--wire); stroke-width:5; }
+    .lever { stroke:var(--wire); stroke-width:6; stroke-linecap:square; transition:stroke .18s ease; }
+    .switch[aria-pressed="true"] .lever { stroke:var(--active); }
+    .switch-label { fill:var(--ink); font:italic 30px Georgia,"Times New Roman",serif; text-anchor:middle; }
+    .value { fill:var(--muted); font:700 18px ui-sans-serif,system-ui,sans-serif; text-anchor:middle; }
+    .sign { fill:var(--wire); font:700 26px ui-sans-serif,system-ui,sans-serif; text-anchor:middle; dominant-baseline:central; }
+    .lamp { transition:filter .18s ease; }
+    .lamp .filament { fill:none; stroke:var(--wire); stroke-width:4; transition:stroke .18s ease; }
+    .lamp.on { filter:drop-shadow(0 0 12px #f6b500); }
+    .lamp.on .lamp-glass { fill:var(--lamp); }
+    .lamp.on .filament { stroke:#865600; }
+    .output { min-height:28px; margin:22px 0 0; color:var(--muted); text-align:center; }
+    .output strong { color:var(--ink); }
+    dialog { width:min(520px,calc(100% - 32px)); padding:28px; border:2px solid var(--ink); border-radius:0; color:var(--ink); background:var(--paper); box-shadow:8px 8px 0 rgba(23,33,43,.22); }
+    dialog::backdrop { background:rgba(23,33,43,.42); }
+    dialog h2 { font-size:2rem; }
+    @media (max-width:600px) { main { width:calc(100% - 24px); padding-top:32px; } h1 { margin-bottom:32px; } section { padding:32px 0 38px; } .head { margin-bottom:20px; } .formula { font-size:1rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#circuiti">Vai ai circuiti</a>
+  <main id="circuiti">
+    <h1>Logica booleana con interruttori</h1>
+
+    <section aria-labelledby="and-title">
+      <div class="head"><div><h2 id="and-title">AND</h2><p class="formula">La lampadina si accende solo quando <i>a</i> e <i>b</i> sono chiusi.</p></div><button class="explain" data-dialog="and-dialog" aria-haspopup="dialog">Spiega</button></div>
+      <div class="diagram" data-gate="and"></div>
+      <p class="output" data-output="and" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="or-title">
+      <div class="head"><div><h2 id="or-title">OR</h2><p class="formula">La lampadina si accende quando almeno uno fra <i>a</i> e <i>b</i> è chiuso.</p></div><button class="explain" data-dialog="or-dialog" aria-haspopup="dialog">Spiega</button></div>
+      <div class="diagram" data-gate="or"></div>
+      <p class="output" data-output="or" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="half-title">
+      <div class="head"><div><h2 id="half-title">Semisommatore</h2><p class="formula">Somma due bit: <i>somma</i> usa XOR, mentre <i>riporto</i> usa AND.</p></div><button class="explain" data-dialog="half-dialog" aria-haspopup="dialog">Spiega</button></div>
+      <div class="diagram" data-gate="half"></div>
+      <p class="output" data-output="half" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="and-dialog"><h2>AND</h2><p>Gli interruttori sono in serie. La corrente raggiunge la lampadina soltanto se <i>a</i> e <i>b</i> sono entrambi chiusi. In logica: 1 AND 1 produce 1. Ogni altro caso produce 0.</p><button class="close">Chiudi</button></dialog>
+  <dialog id="or-dialog"><h2>OR</h2><p>Gli interruttori sono in parallelo. Basta che uno dei due rami sia chiuso perché la corrente raggiunga la lampadina. In logica, il risultato vale 0 soltanto quando <i>a</i> e <i>b</i> sono entrambi 0.</p><button class="close">Chiudi</button></dialog>
+  <dialog id="half-dialog"><h2>Semisommatore</h2><p>Il semisommatore aggiunge due bit. La lampadina della somma usa XOR e si accende quando i bit sono diversi. La lampadina del riporto usa AND e si accende soltanto quando entrambi i bit sono 1.</p><p>Esempio: 1 + 1 = 10 in binario. La somma vale 0 e il riporto vale 1.</p><button class="close">Chiudi</button></dialog>
+
+  <script>
+    const state = { and:{a:false,b:false}, or:{a:false,b:false}, half:{a:false,b:false} };
+
+    function switchSvg(name, x, y) {
+      return '<g class="switch" data-input="' + name + '" role="button" tabindex="0" aria-pressed="false" aria-label="Interruttore ' + name + ': aperto, valore 0"><circle cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + (x + 72) + '" cy="' + y + '" r="18"/><line class="lever" x1="' + x + '" y1="' + y + '" x2="' + (x + 64) + '" y2="' + (y - 56) + '"/><text class="switch-label" x="' + (x + 36) + '" y="' + (y + 74) + '">' + name + '</text><text class="value" x="' + (x + 36) + '" y="' + (y + 106) + '">0</text></g>';
+    }
+
+    function lampSvg(name, x, y, label) {
+      return '<g class="lamp" data-lamp="' + name + '" transform="translate(' + x + ' ' + y + ')"><circle class="lamp-glass" cx="0" cy="-30" r="38"/><path class="filament" d="M-12 -32 L-5 -13 L5 -13 L12 -32"/><rect class="lamp-base" x="-22" y="8" width="44" height="20"/><line class="filament" x1="-18" y1="14" x2="18" y2="14"/><line class="filament" x1="-18" y1="22" x2="18" y2="22"/><text x="0" y="72" fill="#17212b" font-family="ui-sans-serif,system-ui" font-size="20" text-anchor="middle">' + label + '</text></g>';
+    }
+
+    function terminal(x, y, sign) {
+      return '<circle class="terminal" cx="' + x + '" cy="' + y + '" r="28"/><text class="sign" x="' + x + '" y="' + y + '">' + sign + '</text>';
+    }
+
+    function circuitSvg(gate) {
+      if (gate === 'and') {
+        return '<svg viewBox="0 0 920 260" role="img" aria-label="Circuito AND con due interruttori in serie"><line class="wire" data-wire="left" x1="74" y1="126" x2="256" y2="126"/><line class="wire" data-wire="middle" x1="388" y1="126" x2="500" y2="126"/><line class="wire" data-wire="right" x1="632" y1="126" x2="748" y2="126"/><line class="wire" data-wire="out" x1="840" y1="126" x2="882" y2="126"/>' + terminal(46,126,'+') + terminal(892,126,'−') + switchSvg('a',286,126) + switchSvg('b',530,126) + lampSvg('main',794,126,'uscita') + '</svg>';
+      }
+      if (gate === 'or') {
+        return '<svg viewBox="0 0 920 330" role="img" aria-label="Circuito OR con due interruttori in parallelo"><line class="wire" data-wire="source" x1="74" y1="154" x2="180" y2="154"/><path class="wire" data-wire="a" d="M180 154 H212 V90 H256 M388 90 H450 V154"/><path class="wire" data-wire="b" d="M180 154 H212 V218 H256 M388 218 H450 V154"/><line class="wire" data-wire="out" x1="450" y1="154" x2="748" y2="154"/><line class="wire" data-wire="return" x1="840" y1="154" x2="882" y2="154"/>' + terminal(46,154,'+') + terminal(892,154,'−') + switchSvg('a',286,90) + switchSvg('b',286,218) + lampSvg('main',794,154,'uscita') + '</svg>';
+      }
+      return '<svg viewBox="0 0 920 340" role="img" aria-label="Semisommatore con due ingressi e due lampadine"><line class="wire" data-wire="in-a" x1="100" y1="110" x2="250" y2="110"/><line class="wire" data-wire="in-b" x1="100" y1="222" x2="250" y2="222"/><rect x="250" y="72" width="250" height="190" fill="none" stroke="#22313d" stroke-width="5"/><text x="375" y="142" fill="#17212b" font-family="Georgia,serif" font-size="34" text-anchor="middle">XOR</text><text x="375" y="212" fill="#17212b" font-family="Georgia,serif" font-size="34" text-anchor="middle">AND</text><line class="wire" data-wire="sum" x1="500" y1="112" x2="722" y2="112"/><line class="wire" data-wire="carry" x1="500" y1="224" x2="722" y2="224"/>' + switchSvg('a',56,110) + switchSvg('b',56,222) + lampSvg('sum',770,112,'somma') + lampSvg('carry',770,224,'riporto') + '</svg>';
+    }
+
+    document.querySelectorAll('[data-gate]').forEach(board => {
+      const gate = board.dataset.gate;
+      board.innerHTML = circuitSvg(gate);
+      board.querySelectorAll('.switch').forEach(control => {
+        const toggle = () => { state[gate][control.dataset.input] = !state[gate][control.dataset.input]; update(gate); };
+        control.addEventListener('click', toggle);
+        control.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+        });
+      });
+      update(gate);
+    });
+
+    function setWire(board, name, live) {
+      const wire = board.querySelector('[data-wire="' + name + '"]');
+      if (wire) wire.classList.toggle('live', live);
+    }
+
+    function updateSwitches(board, values) {
+      board.querySelectorAll('.switch').forEach(control => {
+        const on = values[control.dataset.input];
+        control.setAttribute('aria-pressed', String(on));
+        control.setAttribute('aria-label', 'Interruttore ' + control.dataset.input + ': ' + (on ? 'chiuso, valore 1' : 'aperto, valore 0'));
+        control.querySelector('.value').textContent = on ? '1' : '0';
+        const lever = control.querySelector('.lever');
+        lever.setAttribute('y2', on ? lever.getAttribute('y1') : Number(lever.getAttribute('y1')) - 56);
+      });
+    }
+
+    function update(gate) {
+      const board = document.querySelector('[data-gate="' + gate + '"]');
+      const values = state[gate];
+      const a = values.a;
+      const b = values.b;
+      updateSwitches(board, values);
+
+      if (gate === 'and') {
+        const on = a && b;
+        setWire(board,'left',a); setWire(board,'middle',a && b); setWire(board,'right',on); setWire(board,'out',on);
+        board.querySelector('[data-lamp="main"]').classList.toggle('on',on);
+        document.querySelector('[data-output="and"]').innerHTML = '<strong>' + Number(a) + ' AND ' + Number(b) + ' = ' + Number(on) + '</strong> — la lampadina è ' + (on ? 'accesa.' : 'spenta.');
+      }
+      if (gate === 'or') {
+        const on = a || b;
+        setWire(board,'source',on); setWire(board,'a',a); setWire(board,'b',b); setWire(board,'out',on); setWire(board,'return',on);
+        board.querySelector('[data-lamp="main"]').classList.toggle('on',on);
+        document.querySelector('[data-output="or"]').innerHTML = '<strong>' + Number(a) + ' OR ' + Number(b) + ' = ' + Number(on) + '</strong> — la lampadina è ' + (on ? 'accesa.' : 'spenta.');
+      }
+      if (gate === 'half') {
+        const sum = a !== b;
+        const carry = a && b;
+        setWire(board,'in-a',a); setWire(board,'in-b',b); setWire(board,'sum',sum); setWire(board,'carry',carry);
+        board.querySelector('[data-lamp="sum"]').classList.toggle('on',sum);
+        board.querySelector('[data-lamp="carry"]').classList.toggle('on',carry);
+        document.querySelector('[data-output="half"]').innerHTML = '<strong>' + Number(a) + ' + ' + Number(b) + ' = ' + Number(carry) + Number(sum) + '</strong> in binario — somma: ' + Number(sum) + ', riporto: ' + Number(carry) + '.';
+      }
+    }
+
+    document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal()));
+    document.querySelectorAll('.close').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  </script>
+</body>
+</html>
