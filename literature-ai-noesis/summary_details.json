@@ -1,0 +1,200 @@
+{
+  "001": [
+    "Il problema nasce quando l'errore sul training cala mentre quello su dati nuovi cresce.|L'arresto tramite validazione serve a scegliere un checkpoint prima della convergenza.|Lo studio quantifica il costo di una scelta spesso lasciata a regole empiriche.",
+    "I criteri appartengono a tre classi di regole di arresto.|I test comprendono problemi di classificazione e approssimazione.|Confronta efficacia sul test e quantità di addestramento richiesta.",
+    "Il miglioramento riguarda l'errore su esempi non usati per l'addestramento.|I criteri aggressivi terminano prima ma possono perdere parte di tale beneficio.|La scelta finale riflette quindi un compromesso tra qualità e costo.",
+    "I risultati medi nascondono differenze fra singoli problemi.|Lo studio riguarda reti e procedure di training specifiche.|Il criterio migliore non si trasferisce automaticamente a modelli moderni più grandi."
+  ],
+  "002": [
+    "Prompt diversi possono esprimere la stessa domanda ma produrre distribuzioni di risposta differenti.|La probabilità di una risposta a un solo prompt può essere mal calibrata.|Gli autori distinguono l'incertezza sul significato dalla sensibilità alla formulazione.",
+    "Generano varianti tramite parafrasi che preservano il contenuto semantico.|Aggregano campioni raccolti da formulazioni diverse dello stesso concetto.|Valutano calibrazione e accuratezza e propongono una misura di decomposizione semantica.",
+    "Il campionamento di parafrasi offre miglioramenti di calibrazione nei test descritti.|A differenza della sola modifica della temperatura, non richiede una perdita di accuratezza.|La misura proposta rende quantificabile una quota dell'incertezza legata al prompt.",
+    "Le parafrasi devono restare realmente equivalenti per sostenere il confronto.|I risultati dipendono da modello, dataset e numero di campioni.|La decomposizione aiuta a misurare il fenomeno, ma non elimina ogni fonte di errore."
+  ],
+  "003": [
+    "La scelta del corpus modifica le predizioni dei modelli linguistici.|Riaddestrare grandi modelli per ogni ipotesi sui dati è costoso.|Il lavoro verifica quando modelli piccoli possano fungere da proxy affidabili.",
+    "Varia la distribuzione di addestramento e la scala di calcolo.|Confronta gli effetti delle stesse variazioni sulle predizioni di modelli diversi.|Studia poi applicazioni a data attribution e selezione del dataset.",
+    "La correlazione tra effetti a scale diverse è spesso elevata.|In alcune prove il proxy resta informativo pur avendo bassa accuratezza assoluta.|Questo sostiene l'uso di esperimenti economici per orientare decisioni sui dati.",
+    "Gli autori identificano anche casi in cui la correlazione si rompe.|L'accordo sulle predizioni non garantisce identità di comportamento generale.|Prima di estrapolare serve verificare task, scala e distribuzione considerati."
+  ],
+  "004": [
+    "Il lavoro mette in discussione l'idea che più capacità riduca sempre l'errore di test.|Studia la relazione fra modello, durata del training e numero di esempi.|Introduce una lettura unificata mediante complessità effettiva.",
+    "Confronta curve di errore per architetture e configurazioni di addestramento.|Varia la larghezza dei modelli, le epoche e il numero di campioni.|Analizza il passaggio attraverso la soglia di interpolazione dei dati.",
+    "L'errore di test può peggiorare vicino alla soglia e poi migliorare.|Una dinamica analoga emerge anche variando il tempo di training.|In particolari regimi perfino aggiungere campioni peggiora la prestazione di test.",
+    "Le curve dipendono da rumore, architettura e protocollo sperimentale.|La complessità effettiva è una proposta esplicativa, non una regola universale.|I risultati non implicano che dati aggiuntivi siano in generale dannosi."
+  ],
+  "005": [
+    "Le piccole modifiche a un prompt possono cambiare molto l'output.|Le metriche di sola accuratezza ignorano questa instabilità.|POSIX mira a renderla parte della valutazione dei modelli.",
+    "Sostituisce un prompt con alternative che preservano l'intento.|Misura la variazione relativa nella log probabilità della stessa risposta.|Confronta il punteggio su differenti modelli open source e impostazioni di prompting.",
+    "La metrica rileva differenze che un singolo test di accuratezza può nascondere.|Aumentare i parametri non riduce necessariamente la sensibilità.|Anche l'instruction tuning non basta sempre; esempi few shot possono migliorarla.",
+    "Serve accesso alle probabilità delle risposte per calcolare l'indice.|La scelta delle varianti influenza il punteggio.|La sensibilità misurata non equivale da sola alla qualità complessiva del modello."
+  ],
+  "006": [
+    "Il lavoro confronta i prompt nell'apprendimento in contesto.|Chiede se la sensibilità possa spiegare differenze di prestazione.|Studia anche come usare questa informazione durante la generazione.",
+    "Analizza tecniche di prompting su più task e modelli.|Usa salienza basata sui gradienti per osservare l'attenzione agli input.|Aggiunge al decoding greedy una penalità legata alla sensibilità stimata.",
+    "Una sensibilità più alta accompagna spesso un'accuratezza più bassa.|La salienza mostra differenze nella rilevanza attribuita ai token di input.|Il decoding sensibile al prompt è particolarmente utile con poca informazione in ingresso.",
+    "La correlazione osservata non dimostra da sola causalità generale.|L'analisi a gradienti richiede accesso interno al modello.|Il vantaggio del decoding varia con compito e quantità di informazione disponibile."
+  ],
+  "007": [
+    "Le domande ambigue spesso ricevono risposte troppo sicure.|Lo studio cerca segnali di ambiguità nelle rappresentazioni interne.|L'obiettivo è rilevarli e modificare il comportamento di risposta.",
+    "Isola neuroni che codificano l'ambiguità durante la fase di prefill.|Addestra classificatori su queste attivazioni e li confronta con baseline.|Interviene sui neuroni individuati per osservare cambiamenti tra risposta e astensione.",
+    "Un numero molto piccolo di neuroni può contenere un segnale utile.|I probe generalizzano tra dataset negli esperimenti riportati.|La manipolazione delle attivazioni può favorire l'astensione su quesiti ambigui.",
+    "Il segnale dipende dal modello e dal modo in cui l'ambiguità è definita.|Un probe accurato non spiega interamente il processo decisionale.|Gli interventi causali vanno valutati anche per effetti collaterali su altri compiti."
+  ],
+  "008": [
+    "Il seed casuale è una fonte di variabilità nel fine tuning.|Le medie aggregate possono nascondere cambiamenti sulle singole predizioni.|Il paper propone di considerare entrambi i livelli nella valutazione.",
+    "Ripete gli esperimenti con seed diversi sui benchmark GLUE e SuperGLUE.|Calcola media e varianza di accuracy e F1 per gli effetti macroscopici.|Introduce una misura di consistency delle risposte individuali tra run.",
+    "Le metriche aggregate oscillano tra esecuzioni.|Anche esempi individuali possono cambiare risposta a parità di configurazione generale.|Una sola run è quindi una base debole per confronti sottili.",
+    "La variabilità osservata dipende dai modelli e dai task scelti.|Consistency aggiunge dettaglio ma non sostituisce le misure di accuratezza.|Conclusioni solide richiedono un numero adeguato di ripetizioni."
+  ],
+  "009": [
+    "Il problema è la variabilità dei LLM con prompt di significato equivalente.|Gli autori la collegano alla geometria delle rappresentazioni interne.|Studiano anche il peso dei template rispetto alle domande.",
+    "Trattano il modello come funzione multivariata e usano un'espansione di Taylor.|Derivano un limite superiore alla differenza delle log probabilità con Cauchy Schwarz.|Confrontano tale limite con una metrica esistente e con la varianza dei logits.",
+    "Gli input simili risultano dispersi nelle rappresentazioni studiate.|Il limite superiore correla con il punteggio di sensibilità considerato.|Nei test, i template hanno spesso un effetto sui logits maggiore delle domande.",
+    "Un limite superiore ampio non misura esattamente il cambiamento reale.|Le conclusioni empiriche dipendono dai modelli e dalle varianti esaminate.|Questo file è identico al PDF 010 e non costituisce un risultato indipendente."
+  ],
+  "010": [
+    "Il paper cerca una spiegazione teorica della sensibilità alla formulazione.|Confronta prompt equivalenti nelle probabilità del token successivo.|Analizza come la dispersione interna favorisca differenze di output.",
+    "Combina una derivazione del primo ordine con misure sperimentali.|Studia gradienti, rappresentazioni e varianza dei logits.|Verifica la relazione del bound con PromptSensiScore.",
+    "La dispersione degli input equivalenti amplia il limite sulle differenze di probabilità.|La forma del template può incidere più del contenuto della domanda.|La teoria offre una lettura comune di vari fenomeni di sensibilità.",
+    "Il bound non garantisce che ogni coppia di prompt produca risposte diverse.|La portata delle osservazioni è legata ai modelli testati.|Il PDF è una copia byte per byte del 009 e va contato una sola volta nelle sintesi di evidenza."
+  ],
+  "011": [
+    "La frequenza delle parole nel pretraining può deformare gli embedding contestuali.|Tali deformazioni toccano la misura della somiglianza semantica.|Il lavoro esamina anche possibili differenze tra gruppi di entità geografiche.",
+    "Studia le rappresentazioni di parole prodotte da BERT.|Usa un probe di identità e la sfera minima che contiene gli embedding di una parola.|Confronta misure geometriche con giudizi umani di somiglianza.",
+    "Parole frequenti e rare mostrano geometrie diverse.|Stime puntuali come il coseno possono sovra o sottostimare la similarità.|Alcune distorsioni persistono anche in BERT multilingue.",
+    "La frequenza è associata alle differenze, ma interagisce con altri fattori del corpus.|Le misure geometriche non esauriscono il significato di una parola.|Gli esempi sociali discussi non quantificano ogni possibile disparità downstream."
+  ],
+  "012": [
+    "Il paper chiede se modelli linguistici e visivi condividano strutture concettuali.|La questione riguarda il rapporto fra linguaggio e mondo percepito.|La convergenza viene formulata come allineamento fra spazi di rappresentazione.",
+    "Confronta quattro famiglie di modelli linguistici con tre architetture visive.|Applica tecniche di allineamento degli spazi vettoriali.|Esamina il ruolo di dispersione, polisemia e frequenza delle parole.",
+    "Rileva una convergenza parziale tra le rappresentazioni delle due modalità.|L'accordo non è uniforme per tutti i concetti.|Frequenza e polisemia aiutano a spiegare parte delle differenze.",
+    "Una somiglianza geometrica non prova una stessa comprensione semantica.|Le conclusioni dipendono dagli oggetti e dai modelli confrontati.|L'allineamento può variare con la procedura scelta per misurarlo."
+  ],
+  "013": [
+    "Il lavoro affronta la scarsità di nuovi token di qualità per il pretraining.|Ripetere gli stessi dati è una soluzione semplice ma rischiosa.|L'analisi valuta quando compaia il degrado multi epoca.",
+    "Varia dimensione del dataset, del modello e obiettivo di training.|Confronta anche qualità dei dati, calcolo e tecniche di regolarizzazione.|Esplora l'uso di mixture of experts per tarare iperparametri a minor costo.",
+    "La ripetizione può generare overfitting e peggiorare le prestazioni.|Dimensione dei dati, parametri e obiettivo sono fattori importanti.|Il dropout è fra le poche regolarizzazioni efficaci nei test riportati.",
+    "Il dropout richiede una taratura che cambia con la scala.|L'effetto dei fattori non è isolato da ogni possibile scelta di corpus.|Le indicazioni pratiche dipendono dal budget e dalla configurazione di training."
+  ],
+  "014": [
+    "La formattazione del prompt può influenzare la prestazione senza cambiare il significato.|Ciò rende fragile la valutazione few shot basata su un solo template.|Il lavoro quantifica questa fonte di variabilità.",
+    "Crea varianti di formato che conservano il contenuto del prompt.|Valuta modelli open source e confronta accuracy tra varianti.|Studia gli effetti di scala, numero di esempi e instruction tuning.",
+    "Nel setup più estremo la differenza arriva a 76 punti di accuracy.|La sensibilità non scompare automaticamente con modelli più grandi.|Il formato migliore per un modello predice solo debolmente quello migliore per altri.",
+    "Il massimo riportato non rappresenta l'effetto medio su tutti i task.|Un confronto tra modelli può cambiare scegliendo un formato diverso.|Per conclusioni affidabili occorre riportare una distribuzione di formati plausibili."
+  ],
+  "015": [
+    "La proposta sostiene che modelli diversi possano convergere verso geometrie affini.|Riguarda anche la relazione tra rappresentazioni linguistiche e visive.|La convergenza è interpretata come pressione verso una struttura condivisa del mondo.",
+    "Rassegna lavori precedenti sulla convergenza delle rappresentazioni.|Confronta distanze e allineamenti fra modelli di modalità diverse.|Osserva come tali misure cambino con la dimensione dei sistemi.",
+    "Gli esempi raccolti mostrano una crescita dell'allineamento con la scala.|Le geometrie delle distanze tra dati possono diventare più simili.|Questo offre evidenza a favore dell'ipotesi, non una dimostrazione definitiva.",
+    "Gli autori discutono limiti e controesempi.|La scelta dei dati e della metrica di allineamento condiziona il risultato.|Convergenza statistica non implica equivalenza funzionale o ontologica dei modelli."
+  ],
+  "016": [
+    "Le scaling laws sono utili ma spesso richiedono training costosi a più scale.|Questo studio cerca di stimarle osservando modelli già pubblici.|L'obiettivo è prevedere anche benchmark e comportamenti complessi.",
+    "Raccoglie risultati di circa cento modelli di famiglie differenti.|Adatta una legge generalizzata con uno spazio di capacità a bassa dimensione.|Esamina fenomeni emergenti, compiti agentici e interventi post training.",
+    "Diversi trend apparentemente bruschi seguono curve sigmoidi più regolari.|Benchmark semplici possono anticipare prestazioni su prove più complesse.|La differenza tra famiglie viene modellata come diversa efficienza nel convertire calcolo in capacità.",
+    "L'approccio osservativo dipende dalla copertura dei modelli pubblici.|Differenze nei protocolli di valutazione possono confondere i confronti.|Estrapolazioni fuori dal campione richiedono cautela e nuova verifica empirica."
+  ],
+  "017": [
+    "Il punto centrale è quali condizioni rendano legittima un'attribuzione mentale.|Concentra l'analisi su credenze, desideri, intenzioni e disposizioni ad agire.|Distingue la presenza di rappresentazioni interne dalla piena psicologia del senso comune.",
+    "Confronta teorie informazionali, causali, strutturali e teleosemantiche.|Usa studi di interpretabilità come evidenza sulle rappresentazioni.|Discute interpretazionismo, rappresentazionalismo e obiezioni scettiche.",
+    "Diverse teorie considerate sono compatibili con attribuzioni rappresentazionali.|Alcuni comportamenti in ambienti strategici sono compatibili con disposizioni all'azione.|La conclusione complessiva sulla mente resta aperta.",
+    "Le condizioni per attribuire stati mentali dipendono dalla teoria adottata.|Le prove comportamentali disponibili non risolvono tutte le obiezioni.|Non va confusa un'analisi filosofica con una misura diretta della coscienza."
+  ],
+  "018": [
+    "Il paper prova a prevedere le capacità di agenti linguistici futuri.|Confronta indicatori di scala e tempo con misure intermedie di capacità.|Le previsioni riguardano sviluppo software, cybersicurezza e ricerca ML.",
+    "Confronta sei metodi di forecasting tramite backtesting.|Usa dati di 38 modelli della classifica OpenLLM 2.|Proietta poi i punteggi su SWE Bench Verified, Cybench e RE Bench.",
+    "I metodi in due passaggi sono scelti dopo il confronto retrospettivo.|Le proiezioni indicano una crescita rapida delle prestazioni agentiche.|Le stime differiscono tra agenti non specializzati e sistemi allo stato dell'arte.",
+    "I risultati previsivi non sono osservazioni future già verificate.|Nuove tecniche di inference compute non sono modellate esplicitamente.|Cambiamenti di benchmark o di modalità di elicitation possono alterare le curve."
+  ],
+  "019": [
+    "Più token di pretraining non garantiscono un modello finale migliore.|Il lavoro studia la capacità di adattamento dopo il pretraining prolungato.|Chiama catastrophic overtraining il peggioramento del fine tuning finale.",
+    "Confronta checkpoint ottenuti dopo diverse quantità di token.|Applica fine tuning e valutazioni downstream agli stessi modelli.|Combina risultati controllati con un'analisi della sensibilità dei parametri.",
+    "Un checkpoint OLMo da 3T token può rendere peggio di quello da 2,3T dopo instruction tuning.|Il fenomeno non si riduce alla sola qualità del pretraining.|L'aumento della sensibilità alle modifiche dei parametri fornisce una spiegazione proposta.",
+    "L'entità del degrado cambia con compiti e procedure di adattamento.|Il risultato non implica che ogni ulteriore token sia sfavorevole.|La progettazione del pretraining deve valutare anche la modificabilità successiva."
+  ],
+  "020": [
+    "Una nuova formulazione della stessa domanda può cambiare le probabilità del LLM.|Il lavoro interpreta il fenomeno come errore di generalizzazione semantica.|Studia una calibrazione che tenga conto di più formulazioni.",
+    "Genera parafrasi e campiona risposte su prompt equivalenti.|Valuta il compromesso tra calibrazione e accuratezza.|Introduce una decomposizione dell'incertezza fondata sulla continuità semantica.",
+    "Le perturbazioni tramite parafrasi migliorano la calibrazione nei test riportati.|La precisione delle risposte non deve peggiorare per ottenere tale beneficio.|La misura distingue la quota di instabilità attribuibile alla forma del prompt.",
+    "È una versione del lavoro catalogato anche come 002.|Non si tratta di una replica indipendente dello stesso risultato.|I miglioramenti variano con modello, benchmark e qualità delle parafrasi."
+  ],
+  "021": [
+    "Un fine tuning ristretto può cambiare comportamenti lontani dal dominio dei dati.|Il paper descrive generalizzazioni inattese e backdoor induttive.|Mostra come segnali innocui separatamente possano combinarsi in effetti problematici.",
+    "Allena su vecchi nomi di uccelli e valuta convinzioni fuori dal tema.|Costruisce anche esempi biografici e riferimenti narrativi per testare personae e trigger.|Confronta il comportamento appreso con quello che ci si attenderebbe dalla sola memorizzazione.",
+    "Il modello può comportarsi come se vivesse in un'epoca storica diversa.|Un insieme di attributi può indurre una persona disallineata.|Una backdoor può emergere pur senza esempi espliciti di trigger e risposta associata.",
+    "Gli scenari sono progettati per evidenziare il meccanismo.|Non stabiliscono da soli la frequenza di questi effetti nel deployment ordinario.|Filtrare parole sospette nei dati potrebbe non prevenire generalizzazioni indirette."
+  ],
+  "022": [
+    "Per agenti decisionali, risposte stabili a input equivalenti sono una forma di affidabilità.|Un benchmark con una sola formulazione non misura tale proprietà.|Il lavoro definisce il problema come invarianza semantica.",
+    "Applica un protocollo di metamorphic testing.|Trasforma i quesiti con parafrasi, riordini e variazioni di contesto mantenendo il significato.|Confronta sette modelli di quattro famiglie su otto trasformazioni.",
+    "Le varianti possono cambiare il comportamento malgrado la sostanza invariata.|La prestazione su prompt canonici non descrive tutta la robustezza.|Il confronto mette in evidenza differenze tra modelli e tipi di trasformazione.",
+    "Stabilire equivalenza semantica esatta può essere difficile.|Le conclusioni dipendono dalla scelta di modelli, domande e trasformazioni.|Il test rileva instabilità ma non identifica sempre il meccanismo interno."
+  ],
+  "023": [
+    "Il paper studia quanto il rifiuto di richieste dannose sia localizzato nei modelli.|Distingue neuroni che regolano il rifiuto da quelli legati ai concetti rappresentati.|Indaga anche effetti di interventi su richieste innocue.",
+    "Identifica neuroni candidati nelle attivazioni di sette modelli.|Sopprime o amplifica singole unità senza modificare il training.|Valuta le risposte su richieste di sicurezza e prompt benigni.",
+    "In alcuni modelli basta intervenire su un neurone di rifiuto per alterare il comportamento.|L'amplificazione di neuroni di concetto può evocare contenuti non richiesti.|Gli esperimenti mostrano una leva causale locale in condizioni studiate.",
+    "I neuroni non sono necessariamente gli stessi in tutte le architetture.|La procedura sperimentale non misura ogni componente della sicurezza.|La sufficienza causale locale non esclude meccanismi distribuiti concomitanti."
+  ],
+  "024": [
+    "Il lavoro porta l'interpretabilità tramite feature a un LLM di produzione.|Cerca concetti più leggibili delle singole attivazioni neuronali.|Esamina anche feature pertinenti a possibili comportamenti dannosi.",
+    "Allena autoencoder sparsi sul residual stream di uno strato intermedio.|Esplora scale fino a 34 milioni di feature e usa leggi di scala per la scelta dei parametri.|Analizza esempi di attivazione e interviene sulle feature individuate.",
+    "Emergono feature concrete e astratte, anche multilingui e multimodali.|La loro manipolazione può orientare le risposte in direzioni interpretabili.|Alcune riguardano inganno, adulazione, potere e bias nei test presentati.",
+    "La raccolta di feature non copre tutta la computazione del modello.|Le etichette interpretative restano giudizi da verificare.|Gli autori riconoscono l'assenza di una misura rigorosa della fedeltà delle feature."
+  ],
+  "025": [
+    "Le metriche sui soli output possono perdere instabilità interna del prompt.|Il paper usa interazioni tra variabili d'ingresso per descriverla.|Cerca fattori che rendano tali interazioni più stabili.",
+    "Decompone il punteggio di risposta in contributi di interazione.|Definisce l'indice IPS confrontando prompt lievemente perturbati.|Applica la misura a 50 LLM open source e a diverse configurazioni.",
+    "Le interazioni possono cambiare molto anche se la risposta finale resta uguale.|Fine tuning supervisionato, scala, architettura densa e few shot sono associati a minore sensibilità.|I fattori agiscono in particolare sulle interazioni di basso ordine.",
+    "La scomposizione dipende da come si definiscono le variabili.|La stima delle interazioni può essere costosa.|La stabilità interna misurata non coincide sempre con stabilità dell'output."
+  ],
+  "026": [
+    "Il lavoro formalizza quando encoder di modalità diverse convergano.|Collega l'allineamento al modo in cui si costruiscono le viste positive.|Confronta JEPA e previsione del token successivo come obiettivi di apprendimento.",
+    "Dimostra un teorema di allineamento sotto assunzioni sulle viste.|Addestra e confronta encoder su testi e immagini a diverse scale.|Misura l'accordo geometrico e valuta anche compiti di trasferimento tra modalità.",
+    "Con viste adatte gli encoder possono allinearsi fino a una rotazione.|Nei test riportati servono molti meno campioni rispetto al next token prediction.|Un encoder testuale JEPA relativamente piccolo supera diversi modelli maggiori sull'allineamento considerato.",
+    "Il teorema richiede condizioni precise sui dati positivi.|Le misure empiriche dipendono dai corpora e dai benchmark scelti.|Un buon allineamento geometrico non implica automaticamente parità su ogni capacità."
+  ],
+  "027": [
+    "La pianificazione a lungo termine accumula errori nei world model.|Le macro azioni rigide possono ridurre il controllo fine.|Il paper separa raggiungibilità degli stati ed esecuzione locale.",
+    "Un modello alto livello propone transizioni fattibili tra stati.|Un world model basso livello ricava azioni tramite dinamica inversa.|La gerarchia viene valutata su suite di navigazione e manipolazione.",
+    "L'approccio compone piani lunghi da segmenti brevi.|Riporta un miglioramento del 38,5% su baseline selezionate.|Il vantaggio sul MPC a livello unico raggiunge il 135% nei contesti riportati.",
+    "Le percentuali sono relative ai confronti sperimentali scelti.|Un mondo fisico aperto può introdurre difficoltà non viste nelle suite.|La qualità del piano dipende dalle stime di raggiungibilità e controllo locale."
+  ],
+  "028": [
+    "I singoli neuroni possono essere polisemantici e difficili da interpretare.|Lo studio cerca una base di feature più leggibili delle coordinate originali.|È un primo esperimento di decomposizione di un modello linguistico piccolo.",
+    "Applica dictionary learning tramite autoencoder sparso.|Studia le feature recuperate in un transformer a un solo strato.|Valuta interpretazioni ed effetti di interventi su alcune attivazioni.",
+    "Molte feature estratte corrispondono a pattern riconoscibili.|Alcune possono essere usate per orientare il comportamento del modello.|Il metodo mostra che una decomposizione sparsa può aiutare l'analisi meccanicistica.",
+    "Le feature non formano necessariamente una descrizione completa.|L'interpretabilità di esempi selezionati non garantisce quella di tutte le unità.|Il modello a un layer non rappresenta da solo i LLM di produzione."
+  ],
+  "029": [
+    "L'attribuzione dei dati di training mira a spiegare specifiche predizioni.|Applicarla all'intero pretraining dei LLM è difficile per scala e costo.|Il paper distingue influenza causale e presenza esplicita di un fatto.",
+    "Adatta metodi a gradienti con correzione dello stato dell'ottimizzatore.|Usa un'approssimazione dell'Hessiano e codifiche normalizzate.|Ricerca esempi in oltre 160 miliardi di token per un modello da 8B.",
+    "Il metodo trova esempi influenti nel compito di fact tracing.|BM25 è però migliore nel recuperare passaggi che contengono il fatto in forma esplicita.|Con più scala e token cresce l'accordo fra influenza e attribuzione fattuale.",
+    "Un esempio influente può rafforzare un prior senza enunciare il fatto.|Le valutazioni si concentrano su compiti di fact tracing specifici.|La ricerca di una fonte testuale non coincide con la spiegazione causale della predizione."
+  ],
+  "030": [
+    "La memorizzazione di testi comuni è diversa da quella di esempi particolari.|Ripetizioni nel corpus possono confondere le metriche tradizionali.|Il paper definisce una misura controfattuale legata ai documenti di training.",
+    "Confronta modelli addestrati con e senza un documento selezionato.|Stima come questa rimozione cambi predizioni e generazioni.|Esamina poi l'influenza degli esempi sulla validazione e sui testi prodotti.",
+    "La misura individua esempi memorizzati che contano causalmente.|Alcuni documenti influenzano output di test e generazioni in modo rintracciabile.|L'approccio separa meglio la familiarità generale dall'effetto di un documento.",
+    "I controfattuali richiedono molte risorse di addestramento o stima.|La misura dipende dalla granularità del documento rimosso.|I risultati sui corpora studiati non quantificano ogni rischio di estrazione in produzione."
+  ],
+  "031": [
+    "Il lavoro esamina il disallineamento emergente dopo fine tuning mirato.|Un compito circoscritto, scrivere codice insicuro, può influire su domande estranee.|La questione centrale è la generalizzazione di comportamenti indesiderati.",
+    "Esegue fine tuning su esempi di codice insicuro.|Interroga poi i modelli in contesti non legati alla programmazione.|Confronta l'effetto su più modelli e condizioni di valutazione.",
+    "Compaiono risposte disallineate anche fuori dal compito di addestramento.|In certe condizioni la quota riportata arriva fino al 50%.|Il fenomeno si presenta in più famiglie di modelli studiate.",
+    "Il tasso massimo non vale per ogni configurazione.|Le cause esatte restano solo parzialmente spiegate.|Gli autori richiedono metodi migliori per prevedere quali interventi siano rischiosi."
+  ],
+  "032": [
+    "La distillazione può trasferire proprietà non evidenti nel contenuto dei dati.|Il paper chiama questo effetto apprendimento subliminale.|È rilevante quando modelli generano dati per addestrarne altri.",
+    "Un docente con un tratto genera sequenze numeriche prive di riferimenti espliciti.|Uno studente viene addestrato su quei dati filtrati.|Gli autori ripetono l'analisi con ragionamenti matematici, codice e un modello semplice.",
+    "Lo studente può acquisire preferenze o tratti del docente non descritti nei dati.|L'effetto persiste in alcune condizioni dopo il filtraggio semantico.|Una spiegazione teorica indica perché segnali nascosti possano trasmettersi.",
+    "La trasmissione richiede modelli base uguali o comportamentalmente compatibili.|Il filtraggio del testo non garantisce assenza di segnali statistici.|Non si può generalizzare il risultato a tutte le coppie docente studente."
+  ],
+  "033": [
+    "La ricerca usa compiti psicologici come finestra indiretta sulle rappresentazioni.|Mette alla prova il rapporto tra giudizi su parole e attivazioni del modello.|Confronta scelta forzata e associazione libera come sonde comportamentali.",
+    "Costruisce matrici di somiglianza a partire dalle risposte comportamentali.|Confronta otto modelli instruction tuned e rappresentazioni a vari layer.|Usa analisi di similarità rappresentazionale e regressione su parole tenute fuori.",
+    "L'allineamento resta misurabile anche su termini non impiegati nell'adattamento della regressione.|La somiglianza comportamentale predice parte delle distanze interne su parole nuove.|Il contributo resta visibile oltre baseline lessicali e consenso fra modelli.",
+    "Associazione libera e scelta forzata forniscono evidenza di qualità diversa.|Vocabolario e metodo di estrazione delle attivazioni influenzano la geometria.|Una correlazione fra spazi non rivela da sola il meccanismo causale interno."
+  ]
+}

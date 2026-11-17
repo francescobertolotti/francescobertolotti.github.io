@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivio dei paper | Noesis</title>
+  <meta name="description" content="Catalogo navigabile di studi su prompt sensitivity, training e stati interni dei modelli.">
+  <style>
+    @font-face { font-family:Atkinson; src:url('https://www.unicatt.it/etc.clientlibs/unicattcorsi/clientlibs/clientlib-site/resources/fonts/atkinson/atkinson-hyperlegible-v12-latin-regular.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap }
+    @font-face { font-family:Atkinson; src:url('https://www.unicatt.it/etc.clientlibs/unicattcorsi/clientlibs/clientlib-site/resources/fonts/atkinson/atkinson-hyperlegible-v12-latin-700.woff2') format('woff2'); font-style:normal; font-weight:700; font-display:swap }
+    :root { color-scheme:light; --navy:#0f223e; --red:#aa0a2c; --muted:#626261; --line:#b2c1ce; --pale:#eaeef1 }
+    * { box-sizing:border-box; border-radius:0 }
+    body { margin:0; background:#fff; color:var(--navy); font:16px/1.45 Atkinson,Arial,sans-serif }
+    button,input,select { font:inherit; color:inherit }
+    button { cursor:pointer }
+    a { color:var(--navy) }
+    :focus-visible { outline:3px solid var(--red); outline-offset:3px }
+    .hero { background:var(--navy); color:white; border-bottom:7px solid var(--red); padding:clamp(40px,6vw,78px) max(24px,calc((100vw - 1200px)/2)) }
+    h1 { max-width:1100px; font-size:clamp(2.6rem,5.4vw,5.1rem); font-weight:700; line-height:1.04; letter-spacing:-.035em; margin:0 }
+    main { max-width:1248px; margin:auto; padding:38px 24px 80px }
+    .toolbar { margin-bottom:24px }
+    .controls { display:flex; flex-wrap:wrap; gap:14px; width:100% }
+    .controls input,.controls select { border:1px solid var(--line); border-bottom:2px solid var(--navy); background:#fff; padding:12px 14px; min-height:50px }
+    .controls input { flex:2 1 300px }
+    .controls select { flex:1 1 185px }
+    .count { color:var(--muted); font-size:.9rem; margin:0 0 10px }
+    .grid { border-top:2px solid var(--navy) }
+    article { display:grid; grid-template-columns:75px minmax(0,1fr) 210px; gap:12px 28px; padding:28px 0 30px; border-bottom:1px solid var(--line); align-items:start }
+    .number { grid-column:1; grid-row:1 / span 2; color:var(--red); font-size:1.2rem; font-weight:700; letter-spacing:.04em }
+    .paper-main { grid-column:2; min-width:0 }
+    h2 { font-size:clamp(1.32rem,2vw,1.8rem); line-height:1.17; letter-spacing:-.015em; margin:0 0 12px; font-weight:700 }
+    .paper-facts { display:flex; flex-wrap:wrap; gap:5px 22px; color:var(--muted); font-size:.92rem; margin:0 0 18px }
+    .paper-facts span { display:inline-block }
+    .taxonomy { color:var(--red); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:15px; display:flex; flex-wrap:wrap; gap:6px 20px }
+    .abstract-toggle { appearance:none; border:0; border-bottom:1px solid var(--navy); background:none; padding:0 0 2px; font-weight:700; text-align:left }
+    .abstract { max-width:820px; color:var(--navy); font-size:.96rem; margin:17px 0 0; line-height:1.6 }
+    .abstract[hidden] { display:none }
+    .side { grid-column:3; grid-row:1 / span 2; display:flex; flex-direction:column; align-items:flex-start; gap:16px }
+    .side-facts { color:var(--muted); font-size:.85rem; display:flex; flex-direction:column; gap:5px }
+    .actions { display:flex; flex-direction:column; align-items:stretch; gap:9px; width:100% }
+    .actions button,.actions a { display:block; width:100%; text-align:center; text-decoration:none; border:1px solid var(--navy); background:var(--navy); color:white; padding:10px 12px; font-size:.9rem; font-weight:700 }
+    .actions a { background:white; color:var(--navy) }
+    .actions button:hover,.actions button:focus-visible { background:var(--red); border-color:var(--red) }
+    .actions a:hover,.actions a:focus-visible { background:var(--pale) }
+    dialog { width:min(720px,calc(100vw - 30px)); max-height:min(85vh,900px); border:2px solid var(--navy); padding:0; box-shadow:0 25px 90px #0f223e55 }
+    dialog::backdrop { background:#0f223e99 }
+    .modalhead { position:sticky; top:0; display:flex; justify-content:flex-end; background:var(--navy); padding:12px 20px }
+    .modalhead button { border:1px solid #fff; background:transparent; color:white; padding:7px 16px }
+    .modalbody { padding:24px 30px 34px; overflow:auto }
+    .modalbody h2 { margin-bottom:24px }
+    .modalbody h3 { margin:22px 0 6px; color:var(--red); font-size:.88rem; text-transform:uppercase; letter-spacing:.08em }
+    .modalbody p { margin:0; line-height:1.5 }
+    .modalbody p + p { margin-top:6px }
+    .empty { border-bottom:1px solid var(--line); padding:40px 0; color:var(--muted) }
+    footer { max-width:1248px; margin:auto; padding:0 24px 36px; color:var(--muted); font-size:.85rem }
+    @media (max-width:760px) { article { grid-template-columns:48px minmax(0,1fr); gap:0 14px } .number { grid-row:1 / span 2 } .side { grid-column:2; grid-row:auto; margin-top:22px; width:100% } .actions { flex-direction:row; max-width:420px } .modalbody { padding:20px } }
+    @media (max-width:460px) { main { padding-top:24px } article { padding:24px 0 } .actions { flex-direction:column } .side-facts { gap:3px } }
+  </style>
+</head>
+<body>
+  <header class="hero"><h1>Archivio dei paper</h1></header>
+  <main>
+    <div class="toolbar"><div class="controls">
+      <input id="search" type="search" placeholder="Cerca titolo, autore, abstract…" aria-label="Cerca nei paper">
+      <select id="topic" aria-label="Filtra per tema"><option value="">Tutti i topic</option></select>
+      <select id="keyword" aria-label="Filtra per keyword"><option value="">Tutte le keyword</option></select>
+      <select id="sort" aria-label="Ordina"><option value="id">Numero crescente</option><option value="year-desc">Anno più recente</option><option value="title">Titolo A–Z</option></select>
+    </div></div>
+    <p class="count" id="count" aria-live="polite">Caricamento catalogo…</p>
+    <div class="grid" id="grid"></div>
+  </main>
+  <dialog id="summaryDialog" aria-labelledby="modalTitle"><div class="modalhead"><button id="closeDialog" type="button" aria-label="Chiudi riassunto">Chiudi</button></div><div class="modalbody" id="modalBody"><h2 id="modalTitle"></h2><div id="modalContent"></div></div></dialog>
+  <script>
+    const grid = document.querySelector('#grid'), count = document.querySelector('#count');
+    const search = document.querySelector('#search'), topic = document.querySelector('#topic'), keyword = document.querySelector('#keyword'), sort = document.querySelector('#sort');
+    const dialog = document.querySelector('#summaryDialog'), modalTitle = document.querySelector('#modalTitle'), modalContent = document.querySelector('#modalContent');
+    let papers = [];
+    const topics = ['prompt sensitivity','training','internal states','other'];
+    function option(select, value) { const el = document.createElement('option'); el.value = el.textContent = value; select.append(el); }
+    function node(tag, className, value) { const el = document.createElement(tag); if(className) el.className = className; if(value != null) el.textContent = value; return el; }
+    function render() {
+      const q = search.value.trim().toLocaleLowerCase();
+      const visible = papers.filter(p => (!topic.value || p.main_topic === topic.value) && (!keyword.value || p.keyword === keyword.value) && (!q || [p.id,p.title,p.authors,p.abstract,p.source,p.keyword].join(' ').toLocaleLowerCase().includes(q)));
+      visible.sort((a,b) => sort.value === 'title' ? a.title.localeCompare(b.title) : sort.value === 'year-desc' ? b.year-a.year || a.id.localeCompare(b.id) : a.id.localeCompare(b.id));
+      count.textContent = `${visible.length} di ${papers.length} paper`;
+      grid.replaceChildren();
+      if(!visible.length) { grid.append(node('div','empty','Nessun paper corrisponde ai filtri.')); return; }
+      for(const p of visible) {
+        const card = node('article'); card.append(node('span','number',p.id));
+        const main = node('div','paper-main'); main.append(node('h2',null,p.title));
+        const facts = node('div','paper-facts');
+        facts.append(node('span',null,p.authors),node('span',null,String(p.year)),node('span',null,p.source));
+        main.append(facts);
+        const taxonomy = node('div','taxonomy'); taxonomy.append(node('span',null,p.main_topic),node('span',null,p.keyword)); main.append(taxonomy);
+        const abstract = node('p','abstract',p.abstract || 'Abstract non presente nel PDF.'); abstract.hidden = true;
+        abstract.id = `abstract-${p.id}`;
+        const toggle = node('button','abstract-toggle','Mostra abstract'); toggle.type = 'button';
+        toggle.setAttribute('aria-controls',abstract.id); toggle.setAttribute('aria-expanded','false');
+        toggle.addEventListener('click',()=>{ const expanded = toggle.getAttribute('aria-expanded') === 'true'; abstract.hidden = expanded; toggle.setAttribute('aria-expanded',String(!expanded)); toggle.textContent = expanded ? 'Mostra abstract' : 'Nascondi abstract'; });
+        main.append(toggle,abstract); card.append(main);
+        const side = node('div','side'); const sideFacts = node('div','side-facts');
+        sideFacts.append(node('span',null,`${p.pages} pagine`));
+        if(p.duplicate_of) sideFacts.append(node('span',null,`Duplicato esatto di ${p.duplicate_of}`));
+        if(p.abstract_source === 'pdf_opening') sideFacts.append(node('span',null,'Testo introduttivo del PDF'));
+        side.append(sideFacts);
+        const actions = node('div','actions'); const summary = node('button',null,'Leggi riassunto'); summary.type='button'; summary.addEventListener('click',()=>openSummary(p));
+        const pdf = node('a',null,'Apri PDF'); pdf.href = p.pdf_url; pdf.target='_blank'; pdf.rel='noopener'; pdf.setAttribute('aria-label',`Apri il PDF di ${p.title}`);
+        actions.append(summary,pdf); side.append(actions); card.append(side); grid.append(card);
+      }
+    }
+    async function openSummary(p) {
+      modalTitle.textContent = `${p.id} ${p.title}`; modalContent.replaceChildren(node('p',null,'Caricamento…')); dialog.showModal();
+      try {
+        const response = await fetch(p.summary_url); if(!response.ok) throw new Error(`HTTP ${response.status}`);
+        const markdown = await response.text(); modalContent.replaceChildren();
+        for(const block of markdown.trim().split(/\n\s*\n/).slice(1)) {
+          if(block.startsWith('## ')) modalContent.append(node('h3',null,block.slice(3)));
+          else for(const line of block.split('\n')) modalContent.append(node('p',null,line.trim()));
+        }
+      } catch(e) { modalContent.replaceChildren(node('p',null,`Impossibile caricare il riassunto: ${e.message}`)); }
+    }
+    document.querySelector('#closeDialog').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{ if(e.target===dialog) dialog.close(); });
+    for(const control of [search,topic,keyword,sort]) control.addEventListener(control===search?'input':'change',render);
+    fetch('papers.json').then(r=>{if(!r.ok) throw new Error(`HTTP ${r.status}`); return r.json()}).then(data=>{
+      papers=data; topics.forEach(t=>option(topic,t)); [...new Set(data.map(p=>p.keyword))].sort().forEach(k=>option(keyword,k)); render();
+    }).catch(e=>{ count.textContent='Catalogo non disponibile'; grid.append(node('div','empty',`Avvia un server HTTP locale per leggere papers.json (${e.message}).`)); });
+  </script>
+</body>
+</html>
