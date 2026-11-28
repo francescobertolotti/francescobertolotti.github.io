@@ -13,3 +13,16 @@
 .gameover-content { position:relative; display:grid; justify-items:center; gap:2.4rem; text-align:center; }
 .gameover-content h2 { font-size:clamp(2rem,8vw,5rem); color:#e86476; }
 .gameover-content p { margin:0; color:var(--gold); font-size:clamp(.8rem,2vw,1.2rem); }
+#victory-title { font-size:clamp(1rem,3vw,2.2rem); line-height:1.6; text-transform:uppercase; }
+.player-sprite { position:absolute; z-index:1; display:block; width:auto; height:42px; max-width:none; object-fit:contain; pointer-events:none; transform-origin:center center; }
+canvas { position:relative; z-index:0; }
+
+/* Il titolo resta leggibile e i due ritratti entrano nella scena mobile. */
+@media (max-width:640px) {
+  .title-screen { align-items:start; }
+  .start { position:relative; z-index:2; gap:clamp(2.5rem,7svh,4rem); margin-top:12svh; }
+  .hero.left { left:-3vw; bottom:10svh; width:54vw; max-height:none; }
+  .hero.right { right:-9vw; bottom:5svh; width:62vw; max-height:none; }
+  .gameover-content { max-width:calc(100vw - 2rem); }
+  #victory-title { font-size:clamp(.85rem,4.3vw,1.2rem); }
+}

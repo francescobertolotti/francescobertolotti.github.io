@@ -33,10 +33,10 @@ La schermata deve sembrare l'avvio di una cartuccia Super Nintendo dei primi ann
 
 ## Gioco platform
 
-- Il gioco usa un canvas a tutto schermo: HUD, comandi e messaggi sono sovrapposti alla scena, senza cornici esterne.
+- Il gioco usa un canvas a tutto schermo: HUD e messaggi sono sovrapposti alla scena, senza cornici esterne.
 - La giungla è fatta di blocchi e silhouette sovrapposte, con scorrimento orizzontale a parallasse; deve rimanere leggibile rispetto ai personaggi.
 - Le piattaforme sono tronchi/terra con bordo chiaro e ombra scura. Nemici e foglie usano colori contrastanti.
-- Su touch, i comandi sono grandi pulsanti quadrati pixel, non controlli moderni traslucidi.
+- Su touch, un tocco o una pressione sulle metà sinistra/destra controlla il movimento; uno swipe verso l'alto fa saltare. Il gioco resta libero da pulsanti sovrapposti.
 
 ## Asset esistenti
 
