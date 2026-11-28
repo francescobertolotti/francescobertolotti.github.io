@@ -22,7 +22,7 @@ canvas { position:relative; z-index:0; }
   .title-screen { align-items:start; }
   .start { position:relative; z-index:2; gap:clamp(2.5rem,7svh,4rem); margin-top:12svh; }
   .hero.left { left:-3vw; bottom:0; width:54vw; max-height:none; }
-  .hero.right { right:-9vw; bottom:5svh; width:62vw; max-height:none; }
+  .hero.right { right:-9vw; bottom:0; width:62vw; max-height:none; }
   .gameover-content { max-width:calc(100vw - 2rem); }
   #victory-title { font-size:clamp(.85rem,4.3vw,1.2rem); }
 }
