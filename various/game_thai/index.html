@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17143b"><title>Thai Games</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+  <section class="title-screen screen" id="title-screen" aria-labelledby="game-title"><div class="sky"></div><div class="mountains far"></div><div class="mountains near"></div><img class="hero left" src="pics/background_1.png" alt=""><img class="hero right" src="pics/background_2.png" alt=""><div class="start"><h1 id="game-title">THAI<br>GAMES</h1><button class="pixel-button" id="open-select">GIOCA</button></div></section>
+  <section class="select-screen screen" id="select-screen" aria-labelledby="select-title" hidden><div class="select-jungle"></div><div class="select-content"><h2 id="select-title">SCEGLI<br>IL PERSONAGGIO</h2><div class="character-list" role="list">
+    <button class="character-card" data-player="sonia" role="listitem"><img src="pics/player_1.png" alt="Sonia"><span>SONIA</span></button>
+    <button class="character-card" data-player="veronica" role="listitem"><img src="pics/player_3.png" alt="Veronica"><span>VERONICA</span></button>
+    <button class="character-card" data-player="beatrice" role="listitem"><img src="pics/player_2.png" alt="Beatrice"><span>BEATRICE</span></button>
+  </div><button class="back-button" id="back-title">← INDIETRO</button></div></section>
+  <section class="game-screen screen" id="game-screen" aria-label="Thai Games" hidden><canvas id="game" aria-label="Gioco platform Thai Games"></canvas><div class="hud" aria-live="polite"><span id="player-name"></span><span id="score">000000</span></div><p class="event-message" id="event-message"></p><div class="touch-controls" aria-label="Controlli touch"><span><button class="touch-button" data-key="left" aria-label="Sinistra">◀</button><button class="touch-button" data-key="right" aria-label="Destra">▶</button></span><button class="touch-button jump" data-key="jump" aria-label="Salta">A</button></div><button class="quit-button" id="quit-game">ESCI</button></section>
+  <section class="gameover-screen screen" id="gameover-screen" aria-labelledby="gameover-title" hidden><div class="gameover-jungle"></div><div class="gameover-content"><h2 id="gameover-title">GAME OVER</h2><p id="final-score">000000</p><button class="pixel-button" id="back-select">RIPROVA</button></div></section>
+</main><script src="game.js"></script></body></html>
