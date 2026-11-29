@@ -119,7 +119,7 @@ const DEFAULT_STATE = {
   settings: {
     playerName: "",
     apiKey: "",
-    model: "gpt-5-mini",
+    model: "gpt-5.4-mini",
     difficulty: "medium",
   },
   product: null,
@@ -136,8 +136,6 @@ const dom = {
   amazonUrlInput: document.querySelector("#amazonUrlInput"),
   productTitleInput: document.querySelector("#productTitleInput"),
   productPriceInput: document.querySelector("#productPriceInput"),
-  productCategoryInput: document.querySelector("#productCategoryInput"),
-  productDescriptionInput: document.querySelector("#productDescriptionInput"),
   analyzeButton: document.querySelector("#analyzeButton"),
   startButton: document.querySelector("#startButton"),
   instructionsButton: document.querySelector("#instructionsButton"),
@@ -223,8 +221,6 @@ function hydrateFormFromState() {
   dom.amazonUrlInput.value = state.product?.source_url || "";
   dom.productTitleInput.value = state.product?.title || "";
   dom.productPriceInput.value = state.product?.reference_price ?? "";
-  dom.productCategoryInput.value = state.product?.category || "";
-  dom.productDescriptionInput.value = state.product?.description || "";
 }
 
 function render() {
@@ -385,9 +381,7 @@ async function analyzeProductFlow() {
 
   try {
     const signal = await collectProductSignal(url);
-    const product = state.settings.apiKey
-      ? await parseProductWithAI(signal)
-      : buildFallbackProduct(signal);
+    const product = buildFallbackProduct(signal);
 
     state.product = {
       ...product,
@@ -396,8 +390,6 @@ async function analyzeProductFlow() {
 
     dom.productTitleInput.value = state.product.title || "";
     dom.productPriceInput.value = state.product.reference_price ?? "";
-    dom.productCategoryInput.value = state.product.category || "";
-    dom.productDescriptionInput.value = state.product.description || "";
 
     saveState();
     setStatus(signal.fetch_ok ? "Link analizzato." : "Link analizzato con fallback locale.");
@@ -419,8 +411,6 @@ function startNegotiationFlow() {
 
   const title = dom.productTitleInput.value.trim();
   const price = Number(dom.productPriceInput.value);
-  const category = dom.productCategoryInput.value.trim();
-  const description = dom.productDescriptionInput.value.trim();
 
   if (!title || !Number.isFinite(price) || price <= 0) {
     setStatus("Servono almeno nome prodotto e prezzo di riferimento.");
@@ -431,8 +421,6 @@ function startNegotiationFlow() {
     source_url: dom.amazonUrlInput.value.trim(),
     title,
     reference_price: roundMoney(price),
-    category: category || "Generico",
-    description: description || "Nessuna descrizione aggiuntiva.",
   };
 
   const seller = createSellerProfile(state.product.reference_price, state.settings.difficulty);
@@ -546,8 +534,9 @@ async function sendBuyerMessage(event) {
     setStatus(state.negotiation.closed ? "Partita conclusa." : "Turno salvato.");
   } catch (error) {
     console.error(error);
-    pushChat("system", `Errore: ${error.message}`);
-    setStatus("La risposta del venditore non è andata a buon fine.");
+    state.chat.pop();
+    dom.messageInput.value = buyerText;
+    setStatus(`Risposta non riuscita: ${error.message}. Il messaggio è pronto per riprovare.`);
   } finally {
     busy = false;
     render();
@@ -672,7 +661,6 @@ function parseAmazonHtmlHints(html) {
     || doc.querySelector("meta[property='og:title']")?.getAttribute("content")
     || doc.title
     || "";
-  const description = doc.querySelector("meta[name='description']")?.getAttribute("content") || "";
   const priceText =
     doc.querySelector(".a-price .a-offscreen")?.textContent?.trim()
     || doc.querySelector("meta[property='product:price:amount']")?.getAttribute("content")
@@ -680,72 +668,14 @@ function parseAmazonHtmlHints(html) {
 
   return {
     page_title: title,
-    page_description: description,
     page_price_text: priceText,
-  };
-}
-
-async function parseProductWithAI(signal) {
-  const payload = {
-    model: state.settings.model,
-    reasoning: {
-      effort: "low",
-    },
-    input: [
-      {
-        role: "system",
-        content:
-          "Estrai un profilo prodotto strutturato da segnali incompleti di una pagina Amazon. Non inventare prezzi esatti se non li hai. Se il prezzo non e chiaro usa null. La descrizione deve essere breve e utile a una negoziazione.",
-      },
-      {
-        role: "user",
-        content: JSON.stringify(signal, null, 2),
-      },
-    ],
-    store: false,
-    text: {
-      format: {
-        type: "json_schema",
-        name: "product_profile",
-        strict: true,
-        schema: {
-          type: "object",
-          properties: {
-            title: { type: "string" },
-            category: { type: "string" },
-            reference_price: { type: ["number", "null"] },
-            description: { type: "string" },
-          },
-          required: ["title", "category", "reference_price", "description"],
-          additionalProperties: false,
-        },
-      },
-    },
-  };
-
-  const response = await fetchOpenAI("/v1/responses", payload);
-  const content = extractStructuredText(response);
-  const parsed = JSON.parse(content);
-  const fallback = buildFallbackProduct(signal);
-
-  return {
-    title: parsed.title || fallback.title,
-    category: parsed.category || fallback.category,
-    reference_price: Number.isFinite(parsed.reference_price)
-      ? roundMoney(parsed.reference_price)
-      : fallback.reference_price,
-    description: parsed.description || fallback.description,
   };
 }
 
 function buildFallbackProduct(signal) {
   return {
     title: signal.page_title || signal.title_guess || "Prodotto Amazon",
-    category: inferCategory(signal.page_title || signal.title_guess || ""),
     reference_price: parsePrice(signal.page_price_text),
-    description:
-      signal.page_description
-      || `ASIN ${signal.asin || "sconosciuto"} | Prodotto da verificare manualmente prima di avviare la trattativa.`,
   };
 }
 
@@ -788,19 +718,17 @@ function evaluateTurn(buyerText) {
   const seller = state.negotiation.seller;
   const difficulty = getDifficultyConfig(seller.difficulty);
   const turnIndex = state.negotiation.turn + 1;
-  const extractedOffer = extractOffer(buyerText);
   const previousAsk = seller.current_ask || seller.list_price;
+  const extractedOffer = /\b(?:accetto|va bene|affare fatto|ci sto)\b/i.test(buyerText)
+    && /\b(?:tuo prezzo|tua proposta|questa cifra|quel prezzo)\b/i.test(buyerText)
+    ? previousAsk
+    : extractOffer(buyerText);
   const maxStepDropAmount = difficulty.maxStepDropPercent
     ? roundMoney(state.product.reference_price * difficulty.maxStepDropPercent)
     : null;
   const minAllowedAskThisTurn = maxStepDropAmount !== null
     ? Math.max(seller.hard_floor, previousAsk - maxStepDropAmount)
     : seller.hard_floor;
-  const suspicionPriceJump =
-    seller.difficulty === "hard"
-    && extractedOffer !== null
-    && Math.random() < 0.2;
-
   const currentMin = computeCurrentMinAcceptable(seller, turnIndex);
   let decision = "probe";
   let counterOffer = null;
@@ -808,7 +736,6 @@ function evaluateTurn(buyerText) {
 
   if (extractedOffer === null) {
     decision = "probe";
-    counterOffer = roundMoney(Math.max(currentMin, seller.list_price - (turnIndex * 4)));
     reasonTags.push("no_offer");
   } else if (extractedOffer < seller.hard_floor) {
     decision = "reject";
@@ -843,15 +770,8 @@ function evaluateTurn(buyerText) {
     reasonTags.push("step_drop_cap");
   }
 
-  if (suspicionPriceJump && decision !== "accept") {
-    decision = "counter";
-    counterOffer = roundMoney(
-      Math.max(
-        previousAsk + Math.max(4, roundMoney(state.product.reference_price * 0.03)),
-        counterOffer ?? previousAsk,
-      ),
-    );
-    reasonTags.push("suspicion_price_up");
+  if (counterOffer !== null) {
+    counterOffer = Math.min(counterOffer, previousAsk);
   }
 
   return {
@@ -865,7 +785,6 @@ function evaluateTurn(buyerText) {
     previousAsk,
     maxStepDropAmount,
     minAllowedAskThisTurn,
-    suspicionPriceJump,
     reasonTags,
     turnIndex,
   };
@@ -874,29 +793,41 @@ function evaluateTurn(buyerText) {
 async function generateSellerReply(buyerText, localTurn) {
   const seller = state.negotiation.seller;
   const difficulty = getDifficultyConfig(seller.difficulty);
+  const conversation = state.chat.slice(0, -1)
+    .filter((entry) => entry.role === "user" || entry.role === "assistant")
+    .slice(-12)
+    .map((entry) => ({ role: entry.role, content: entry.text }));
   const payload = {
     model: state.settings.model,
     reasoning: {
       effort: "low",
     },
+    max_output_tokens: 4096,
+    instructions: buildSellerSystemPrompt(localTurn),
     input: [
-      {
-        role: "system",
-        content: buildSellerSystemPrompt(localTurn),
-      },
       {
         role: "user",
         content: JSON.stringify(
           {
-            buyer_message: buyerText,
-            product: state.product,
-            recent_chat: state.chat.slice(-8),
-            local_decision: localTurn,
+            context_only: true,
+            product_name: state.product.title,
+            seller_identity: {
+              style: seller.style,
+              mood: seller.mood,
+              rapport: seller.rapport,
+              patience: seller.patience,
+            },
+            seller_previous_ask: localTurn.previousAsk,
+            buyer_offer_this_turn: localTurn.extractedOffer,
+            seller_action_this_turn: localTurn.decision,
+            seller_counteroffer_this_turn: localTurn.counterOffer,
           },
           null,
           2,
         ),
       },
+      ...conversation,
+      { role: "user", content: buyerText },
     ],
     store: false,
     text: {
@@ -908,11 +839,6 @@ async function generateSellerReply(buyerText, localTurn) {
           type: "object",
           properties: {
             visible_reply: { type: "string" },
-            seller_action: {
-              type: "string",
-              enum: ["accept", "reject", "counter", "probe"],
-            },
-            next_counter_offer: { type: ["number", "null"] },
             state_deltas: {
               type: "object",
               properties: {
@@ -927,7 +853,7 @@ async function generateSellerReply(buyerText, localTurn) {
               additionalProperties: false,
             },
           },
-          required: ["visible_reply", "seller_action", "next_counter_offer", "state_deltas"],
+          required: ["visible_reply", "state_deltas"],
           additionalProperties: false,
         },
       },
@@ -937,7 +863,6 @@ async function generateSellerReply(buyerText, localTurn) {
   const response = await fetchOpenAI("/v1/responses", payload);
   const content = extractStructuredText(response);
   const parsed = JSON.parse(content);
-  const enforcedAction = localTurn.decision;
   const mergedTags = [...new Set([...(parsed.state_deltas.reason_tags || []), ...localTurn.reasonTags])];
   const rapportDelta = clampInteger(
     parsed.state_deltas.rapport_delta,
@@ -951,8 +876,8 @@ async function generateSellerReply(buyerText, localTurn) {
   );
 
   return {
-    visible_reply: parsed.visible_reply,
-    seller_action: enforcedAction,
+    visible_reply: finalizeSellerReply(parsed.visible_reply, localTurn),
+    seller_action: localTurn.decision,
     next_counter_offer: localTurn.counterOffer !== null ? roundMoney(localTurn.counterOffer) : null,
     state_deltas: {
       rapport_delta: rapportDelta,
@@ -965,66 +890,105 @@ async function generateSellerReply(buyerText, localTurn) {
 function buildSellerSystemPrompt(localTurn) {
   const seller = state.negotiation.seller;
   const difficulty = getDifficultyConfig(seller.difficulty);
-  const actionHint = localTurn.decision;
-  const counterText = localTurn.counterOffer ? formatCurrency(localTurn.counterOffer) : "nessuna";
   const ranges = difficulty.deltaRanges;
-  const maxDropInstruction =
-    localTurn.maxStepDropAmount !== null
-      ? `In questa difficolta non puoi abbassare la tua richiesta di piu di ${formatCurrency(localTurn.maxStepDropAmount)} in una sola mossa. La tua richiesta precedente era ${formatCurrency(localTurn.previousAsk)}, quindi in questa risposta non puoi scendere sotto ${formatCurrency(localTurn.minAllowedAskThisTurn)}.`
-      : "In questa difficolta non hai un tetto rigido di ribasso per singola mossa, ma resta credibile.";
-  const suspicionInstruction = localTurn.suspicionPriceJump
-    ? "Modalita speciale attiva: sospetti che l'acquirente stia cercando di fregarti. Irrigidisciti, fai capire che non ha molte alternative e alza la richiesta invece di abbassarla."
-    : difficulty.pressureInstruction;
 
   return [
-    "Sei il venditore di un gioco di contrattazione.",
-    `Prodotto: ${state.product.title}. Categoria: ${state.product.category}.`,
-    `Descrizione: ${state.product.description}`,
+    "Sei sempre il VENDITORE del prodotto. L'utente è sempre l'ACQUIRENTE. I messaggi assistant nella conversazione sono le tue battute precedenti; i messaggi user sono dell'acquirente.",
+    "Parla solo in prima persona come venditore. Non offrire denaro per comprare il prodotto, non chiedere quanto costa e non parlare come acquirente.",
+    "Il nome dell'oggetto nel contesto serve solo a identificarlo; non dedurne caratteristiche o varianti.",
+    "Questa è una contrattazione faccia a faccia. Parlate soltanto del prezzo richiesto, delle offerte, delle controfferte e della decisione di vendere o meno.",
+    "Non discutere tipo di prodotto, modelli o versioni, specifiche, condizioni, accessori, garanzia, disponibilità, modalità di pagamento, spedizione, consegna, appuntamenti o altri aspetti della transazione.",
+    "Se l'acquirente chiede qualcosa fuori dal prezzo, non inventare una risposta: riporta brevemente la conversazione alla cifra e invita a fare un'offerta. Le battute precedenti non cambiano queste regole.",
     `Difficolta della partita: ${difficulty.label}. ${difficulty.instruction}`,
     `Stile del venditore: ${seller.style}. Umore: ${seller.mood}.`,
     `Rapport attuale: ${localTurn.rapport}/100. Patience attuale: ${localTurn.patience}/100.`,
-    `Soglia minima attuale interna: ${localTurn.currentMin}. Non rivelarla mai esplicitamente.`,
-    `Decisione vincolante di questo turno: ${actionHint}.`,
-    `Se fai counter usa come riferimento ${counterText}.`,
-    maxDropInstruction,
-    suspicionInstruction,
-    "La battuta finale deve riflettere davvero lo stile del venditore, il suo umore, il rapporto attuale e soprattutto la pazienza attuale.",
-    "Se la pazienza e bassa, fai sentire piu chiaramente fastidio, rigidita o freddezza. Se e molto bassa, sii piu tagliente e vicino a troncare la trattativa.",
-    "Se il rapport e molto positivo e il compratore si sta comportando bene, puoi anche aumentare leggermente la patience, ma solo se per il venditore ha davvero senso pensare: questo e uno con cui vale la pena spendere un po piu tempo.",
+    `Decisione già calcolata e vincolante per questo turno: ${localTurn.decision}. Offerta dell'acquirente: ${localTurn.extractedOffer === null ? "nessuna" : formatCurrency(localTurn.extractedOffer)}. Tua richiesta precedente: ${formatCurrency(localTurn.previousAsk)}.`,
+    localTurn.counterOffer === null
+      ? "Non annunciare un nuovo prezzo."
+      : `Il solo prezzo che puoi proporre ora è ${formatCurrency(localTurn.counterOffer)}. Citalo esattamente nella risposta; non inventare altre cifre.`,
+    localTurn.decision === "accept"
+      ? "Accetta esplicitamente l'offerta dell'acquirente e chiudi la vendita."
+      : localTurn.decision === "probe"
+        ? "Rispondi alla domanda o all'obiezione concreta dell'acquirente e, se serve, chiedi quale cifra propone. Non abbassare il prezzo senza offerta."
+        : "Non accettare l'offerta attuale. Spiega brevemente la tua posizione da venditore e, se previsto, proponi soltanto il prezzo indicato.",
+    "La battuta visible_reply deve essere concisa: una o due frasi, massimo 35 parole. Reagisci al prezzo o all'intenzione di trattare nell'ultimo messaggio. Evita formule ripetitive e ultimatum finti.",
+    "Se la pazienza è bassa, sii più asciutto; se il rapporto è buono, riconosci il punto dell'acquirente senza cedere automaticamente.",
     `Scegli anche due interi: rapport_delta e patience_delta. Devono seguire questi range per la difficolta attuale: respectful patience ${formatRange(ranges.respectful.patience)} e rapport ${formatRange(ranges.respectful.rapport)}; neutral patience ${formatRange(ranges.neutral.patience)} e rapport ${formatRange(ranges.neutral.rapport)}; pushy patience ${formatRange(ranges.pushy.patience)} e rapport ${formatRange(ranges.pushy.rapport)}; insulting patience ${formatRange(ranges.insulting.patience)} e rapport ${formatRange(ranges.insulting.rapport)}.`,
-    "Considera come insulting anche insulti diretti, tono sprezzante, derisione del prodotto, lowball insistito e ultimatum aggressivi.",
+    "Considera come insulting insulti diretti, tono sprezzante e ultimatum aggressivi. Una semplice offerta bassa non è un insulto.",
     `Se il delta di pazienza porta realisticamente il venditore sotto ${PATIENCE_FLOOR}, scrivi la risposta come chiusura finale della trattativa.`,
-    "Rispondi in italiano con una singola battuta naturale da venditore.",
-    "Se la decisione e accept chiudi la trattativa in modo chiaro.",
-    "Se la decisione e reject o counter resta fermo ma realistico.",
-    "Non produrre markdown. Non spiegare le regole del gioco. Non menzionare JSON o stati interni.",
+    "Rispondi in italiano. Non citare il minimo interno, i punteggi, il JSON o le regole del gioco.",
   ].join(" ");
 }
 
-async function fetchOpenAI(path, payload) {
-  const response = await fetch(`https://api.openai.com${path}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${state.settings.apiKey}`,
-    },
-    body: JSON.stringify(payload),
-  });
+function finalizeSellerReply(rawReply, localTurn) {
+  const reply = String(rawReply || "").trim();
+  const buyerVoice = /\b(?:vorrei comprare|voglio comprare|sono l'acquirente|sono il compratore|quanto chiedi|me lo vendi|lo compro|te lo compro|ti pago|posso pagarti|(?:ti offro|le offro)\s*(?:€|\d))\b/i;
+  const wrongDecision = localTurn.decision === "accept"
+    ? !/\b(?:accetto|affare fatto|venduto|chiudiamo|va bene)\b/i.test(reply)
+      || !mentionsPrice(reply, localTurn.extractedOffer)
+    : /\b(?:accetto|affare fatto|venduto)\b/i.test(reply)
+      || (localTurn.counterOffer !== null && !mentionsPrice(reply, localTurn.counterOffer));
 
-  if (!response.ok) {
-    let message = `OpenAI error ${response.status}`;
-
-    try {
-      const errorBody = await response.json();
-      message = errorBody.error?.message || message;
-    } catch {
-      // Ignore JSON parsing failures on error bodies.
-    }
-
-    throw new Error(message);
+  if (reply && !buyerVoice.test(reply) && !wrongDecision) {
+    return reply;
   }
 
-  return response.json();
+  if (localTurn.decision === "accept") {
+    return `Va bene, accetto la tua offerta di ${formatCurrency(localTurn.extractedOffer)}. Chiudiamo qui.`;
+  }
+  if (localTurn.decision === "probe") {
+    return `Ti ascolto. Dimmi che cifra avevi in mente per il prodotto.`;
+  }
+  if (localTurn.decision === "reject") {
+    return `A quella cifra non posso vendere. Potrei considerare ${formatCurrency(localTurn.counterOffer)}.`;
+  }
+  return `Capisco la proposta, ma per me possiamo chiudere a ${formatCurrency(localTurn.counterOffer)}.`;
+}
+
+function mentionsPrice(text, price) {
+  return Number.isFinite(price) && [...text.matchAll(/\d[\d.,\s]*/g)]
+    .some((match) => parsePrice(match[0]) === price);
+}
+
+async function fetchOpenAI(path, payload) {
+  let requestPayload = payload;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await fetch(`https://api.openai.com${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${state.settings.apiKey}`,
+      },
+      body: JSON.stringify(requestPayload),
+    });
+
+    if (!response.ok) {
+      let message = `OpenAI error ${response.status}`;
+
+      try {
+        const errorBody = await response.json();
+        message = errorBody.error?.message || message;
+      } catch {
+        // Ignore JSON parsing failures on error bodies.
+      }
+
+      throw new Error(message);
+    }
+
+    const data = await response.json();
+    if (data.status === "incomplete" && data.incomplete_details?.reason === "max_output_tokens" && attempt === 0) {
+      requestPayload = { ...payload };
+      delete requestPayload.max_output_tokens;
+      continue;
+    }
+    if (data.status === "incomplete") {
+      throw new Error(`Risposta incompleta (${data.incomplete_details?.reason || "limite di output"})`);
+    }
+    if (data.status !== "completed") {
+      throw new Error(`Risposta non completata (${data.status || "stato sconosciuto"})`);
+    }
+    return data;
+  }
 }
 
 function extractStructuredText(response) {
@@ -1063,8 +1027,22 @@ function extractOffer(text) {
     return null;
   }
 
-  const candidate = matches[matches.length - 1][1];
-  return parsePrice(candidate);
+  if (/^\s*(?:€\s*)?[\d.,\s]+\s*(?:€|euro|eur)?[.!?]?\s*$/i.test(text)) {
+    return parsePrice(matches[0][1]);
+  }
+
+  for (const match of matches.reverse()) {
+    const before = text.slice(Math.max(0, match.index - 55), match.index).toLowerCase();
+    const after = text.slice(match.index + match[0].length).toLowerCase();
+    if (after.startsWith("%")) continue;
+    if (/^\s*(?:€|euro|eur)?\s*(?:(?:di|per|della)\s+)?(?:spedizione|consegna|trasporto|corriere)\b/i.test(after)) continue;
+    if (/\b(?:offro|propongo|rilancio|facciamo|chiudiamo|arrivo|arrivare|posso|darei|pagherei|pagherebbe|pago|prendo|compro|spendo)\b[^.!?\d]{0,30}$/i.test(before)
+      || /\b(?:e chiudiamo|e lo prendo|per me va bene)\b/i.test(after.slice(0, 35))) {
+      return parsePrice(match[1]);
+    }
+  }
+
+  return null;
 }
 
 function parsePrice(rawValue) {
@@ -1081,27 +1059,12 @@ function parsePrice(rawValue) {
     normalized = compact.replace(",", ".");
   } else if ((compact.match(/\./g) || []).length > 1) {
     normalized = compact.replace(/\./g, "");
+  } else if (/^\d{1,3}\.\d{3}$/.test(compact)) {
+    normalized = compact.replace(".", "");
   }
 
   const value = Number(normalized);
   return Number.isFinite(value) ? roundMoney(value) : null;
-}
-
-function inferCategory(title) {
-  const lower = title.toLowerCase();
-  if (lower.includes("cuff") || lower.includes("headphone") || lower.includes("earbud")) {
-    return "Audio";
-  }
-  if (lower.includes("monitor") || lower.includes("tv")) {
-    return "Display";
-  }
-  if (lower.includes("lego") || lower.includes("gioco")) {
-    return "Giocattoli";
-  }
-  if (lower.includes("iphone") || lower.includes("samsung") || lower.includes("smartphone")) {
-    return "Smartphone";
-  }
-  return "Generico";
 }
 
 function roleLabel(role) {
@@ -1231,16 +1194,13 @@ function buildInstructionsHtml() {
       const maxDropText = config.maxStepDropPercent !== null
         ? ` Inoltre, in questa difficolta il venditore non puo abbassarsi di oltre il ${Math.round(config.maxStepDropPercent * 100)}% del prezzo di riferimento in una sola mossa.`
         : "";
-      const suspicionText = config.label === "Ossuta"
-        ? " Una volta ogni 5 turni circa puo anche irrigidirsi di colpo e rialzare il prezzo perche sospetta di essere preso in giro."
-        : "";
       return `
         <li>
           <strong>${escapeHtml(config.label)}</strong>: ${escapeHtml(config.instruction)}
           In pratica cambia il carattere del venditore, quanto e flessibile e quanto in fretta si irrita.
           Una reazione normale sulla pazienza tende a stare in ${escapeHtml(neutralPatience)},
           mentre un messaggio offensivo puo arrivare fino a ${escapeHtml(insultingPatience)}.
-          ${escapeHtml(maxDropText)}${escapeHtml(suspicionText)}
+          ${escapeHtml(maxDropText)}
         </li>
       `;
     })
@@ -1265,8 +1225,7 @@ function buildInstructionsHtml() {
         <li>Scrivi il nome del giocatore: finira anche nel file Excel del log.</li>
         <li>Inserisci la tua OpenAI API key e scegli un modello.</li>
         <li>Scegli la difficolta della partita.</li>
-        <li>Incolla un link Amazon e premi <strong>Analizza link</strong>.</li>
-        <li>Se alcuni dati non sono giusti, correggi manualmente nome, prezzo o descrizione.</li>
+        <li>Inserisci nome e prezzo di riferimento. Il link Amazon è facoltativo e può aiutare a precompilare i campi.</li>
         <li>Premi <strong>Avvia partita</strong> e inizia a scrivere al venditore.</li>
       </ul>
     </section>
@@ -1274,9 +1233,9 @@ function buildInstructionsHtml() {
     <section>
       <h3>Come Funziona La Parte Amazon</h3>
       <p>
-        Il sistema prova a leggere il link Amazon per ricavare un profilo del prodotto.
-        Poi usa il modello per trasformare quei segnali in una descrizione piu ordinata.
-        Siccome Amazon a volte blocca la lettura dal browser, puoi sempre correggere i campi a mano prima di partire.
+        Il link Amazon, se fornito, serve solo a precompilare nome e prezzo. La contrattazione è sempre faccia a faccia
+        e riguarda esclusivamente le cifre proposte. Siccome Amazon a volte blocca la lettura dal browser, puoi inserire
+        o correggere i due campi manualmente prima di partire.
       </p>
     </section>
 

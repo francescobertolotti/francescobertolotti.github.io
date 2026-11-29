@@ -419,17 +419,17 @@ async function requestLlmChoice() {
       "Sei un giocatore in un gioco a due azioni iterato. Devi rispondere con una sola lettera: C oppure D. Non aggiungere altro."
     ),
     input: prompt,
-    max_output_tokens: 64,
+    max_output_tokens: 256,
+    reasoning: { effort: "low" },
     text: {
       verbosity: "low",
     },
   });
   const rawOutput = extractOutputText(data).trim().toUpperCase();
-  const cleanedOutput = rawOutput.replace(/[^CD]/g, "");
-  const choice = cleanedOutput.charAt(0);
+  const choice = rawOutput.match(/^[CD]$/)?.[0];
 
   if (!["C", "D"].includes(choice)) {
-    throw new Error(`Unexpected model output: ${rawOutput}`);
+    throw new Error(`Scelta inattesa dal modello: ${rawOutput || "risposta vuota"}`);
   }
 
   return choice;
@@ -469,7 +469,7 @@ async function requestLlmDeclarationAndChoice(playerDeclaration) {
       "Sei un giocatore in un gioco a due azioni iterato. Segui esattamente il formato richiesto e non aggiungere altro."
     ),
     prompt,
-    160
+    512
   );
 
   const declarationMatch = responseText.match(/DECLARATION:\s*(.+)/i);
@@ -491,6 +491,7 @@ async function requestTextResponse(instructions, input, maxOutputTokens) {
     instructions,
     input,
     max_output_tokens: maxOutputTokens,
+    reasoning: { effort: "low" },
     text: {
       verbosity: "low",
     },
@@ -518,7 +519,7 @@ async function requestTurnReflection(round) {
       "Sei un giocatore che commenta in modo sintetico il turno appena concluso."
     ),
     prompt,
-    120
+    256
   );
 
   return responseText.trim();
@@ -539,7 +540,29 @@ async function requestResponseJson(payload) {
     throw new Error(`OpenAI API error ${response.status}: ${errorText}`);
   }
 
-  return response.json();
+  const data = await response.json();
+
+  if (data.status === "incomplete") {
+    const reason = data.incomplete_details?.reason || "sconosciuto";
+    throw new Error(`Risposta del modello incompleta (${reason}). Riprova il turno.`);
+  }
+
+  if (data.status !== "completed") {
+    throw new Error(`Risposta del modello non completata (${data.status || "stato sconosciuto"}).`);
+  }
+
+  const refusal = data.output
+    ?.flatMap((item) => item.content || [])
+    .find((part) => part.type === "refusal");
+  if (refusal) {
+    throw new Error(`Il modello ha rifiutato la richiesta: ${refusal.refusal || "nessun dettaglio"}`);
+  }
+
+  if (!extractOutputText(data).trim()) {
+    throw new Error("Il modello ha restituito una risposta vuota. Riprova il turno.");
+  }
+
+  return data;
 }
 
 function buildPrompt(historySlice) {
