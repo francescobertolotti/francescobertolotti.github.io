@@ -51,6 +51,8 @@
               <option value="gpt-5">gpt-5</option>
               <option value="gpt-5.4-nano">gpt-5.4-nano</option>
               <option value="gpt-5.4-mini">gpt-5.4-mini</option>
+              <option value="gpt-6.1-terra">gpt-6.1-terra</option>
+              <option value="gpt-6.1-sol">gpt-6.1-sol</option>
             </select>
           </label>
 
@@ -97,6 +99,14 @@
             <select id="mode" name="mode" required>
               <option value="blind" selected>Senza dichiarazione</option>
               <option value="declaration">Con dichiarazione</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Difficoltà LLM</span>
+            <select id="difficulty" name="difficulty" required>
+              <option value="easy" selected>Facile</option>
+              <option value="hard">Difficile: strategica e ingannevole</option>
             </select>
           </label>
 
@@ -147,6 +157,10 @@
           <div>
             <p class="status-label">Modalità</p>
             <p id="mode-summary" class="status-value">Senza dichiarazione</p>
+          </div>
+          <div>
+            <p class="status-label">Difficoltà LLM</p>
+            <p id="difficulty-summary" class="status-value">Facile</p>
           </div>
           <div>
             <p class="status-label">Riflessione</p>

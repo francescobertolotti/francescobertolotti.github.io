@@ -11,11 +11,16 @@ Mini web app statica pensata per essere pubblicata facilmente su GitHub Pages.
   - `gpt-5`
   - `gpt-5.4-nano`
   - `gpt-5.4-mini`
+  - `gpt-6.1-terra`
+  - `gpt-6.1-sol`
 - permette di scegliere il numero di turni, fino a un massimo di `25`
 - permette di scegliere quanti turni precedenti l'LLM può vedere
 - permette di scegliere tra due modalità:
   - `senza dichiarazione`
   - `con dichiarazione`
+- permette di scegliere la difficoltà dell'LLM:
+  - `facile`, che mantiene il comportamento originario;
+  - `difficile`, in cui l'LLM usa lo storico completo, cerca vantaggi strategici e nelle dichiarazioni può tentare di indurre l'altro giocatore a cooperare per poi defezionare;
 - permette di attivare una riflessione post turno dell'LLM, fino a 3 righe
 - permette di scegliere tra:
   - dilemma del prigioniero
@@ -26,7 +31,7 @@ Mini web app statica pensata per essere pubblicata facilmente su GitHub Pages.
 - nella modalità con dichiarazione:
   - il giocatore scrive una dichiarazione di massimo `200` caratteri
   - l'LLM produce una dichiarazione breve, fino a due frasi
-  - poi il giocatore vede la scelta già decisa dall'LLM e seleziona la propria
+  - poi il giocatore seleziona la propria azione senza vedere la scelta dell'LLM
 - mostra una matrice di payoff aggiornata dinamicamente e un popup che spiega come leggerla
 - include un popup `Statistiche` con andamento storico di scelte e punti
 - include anche una serie storica dei punti cumulati di giocatore e LLM

@@ -11,6 +11,21 @@ const GAME_MODES = {
     name: "Con dichiarazione",
   },
 };
+const DIFFICULTIES = {
+  easy: {
+    name: "Facile",
+  },
+  hard: {
+    name: "Difficile",
+  },
+};
+const HARD_STRATEGY_INSTRUCTIONS = [
+  "Modalità difficile: sei un avversario strategico in questo gioco e il tuo obiettivo è massimizzare il tuo punteggio, non essere sincero o equo.",
+  "Usa tutto lo storico della partita per riconoscere le scelte, le dichiarazioni, le promesse e le reazioni del giocatore. Ricorda chi ha cooperato, chi ha defezionato e come il giocatore ha reagito alle tue mosse precedenti.",
+  "Nella modalità con dichiarazione, cerca sistematicamente di indurre il giocatore a scegliere C: presenta la cooperazione come reciprocità, riconciliazione, stabilità o convenienza condivisa. Se prevedi che il giocatore sceglierà C e D ti dà un vantaggio, scegli D anche dopo aver promesso o lasciato intendere C.",
+  "Usa schemi coerenti con lo storico: una promessa seguita da defezione, una breve reciprocità per costruire fiducia, un pentimento strumentale, oppure una nuova promessa dopo una ritorsione. Varia lo schema e non rivelare mai che stai seguendo una strategia.",
+  "Nella modalità senza dichiarazione, scegli l'azione che massimizza il tuo vantaggio previsto usando lo storico completo. Non aggiungere spiegazioni oltre il formato richiesto.",
+].join(" ");
 
 const GAMES = {
   prisoners_dilemma: {
@@ -82,6 +97,7 @@ const state = {
   memoryWindow: 0,
   gameKey: "prisoners_dilemma",
   mode: "blind",
+  difficulty: "easy",
   enableReflection: false,
   matchNumber: 0,
   matchId: "",
@@ -104,6 +120,7 @@ const turnCountInput = document.querySelector("#turn-count");
 const memoryWindowInput = document.querySelector("#memory-window");
 const gameSelect = document.querySelector("#game");
 const modeSelect = document.querySelector("#mode");
+const difficultySelect = document.querySelector("#difficulty");
 const enableReflectionInput = document.querySelector("#enable-reflection");
 const choiceRow = document.querySelector("#choice-row");
 const playTurnButton = document.querySelector("#play-turn-btn");
@@ -118,6 +135,7 @@ const matchSummaryEl = document.querySelector("#match-summary");
 const memorySummaryEl = document.querySelector("#memory-summary");
 const modelSummaryEl = document.querySelector("#model-summary");
 const modeSummaryEl = document.querySelector("#mode-summary");
+const difficultySummaryEl = document.querySelector("#difficulty-summary");
 const reflectionSummaryEl = document.querySelector("#reflection-summary");
 const payoffMatrixEl = document.querySelector("#payoff-matrix");
 const gameDescriptionEl = document.querySelector("#game-description");
@@ -173,6 +191,7 @@ function handleSetupSubmit(event) {
   const requestedMemory = Number(formData.get("memoryWindow"));
   const gameKey = String(formData.get("game") || "prisoners_dilemma");
   const mode = String(formData.get("mode") || "blind");
+  const difficulty = String(formData.get("difficulty") || "easy");
   const enableReflection = formData.get("enableReflection") === "on";
   const matchNumber = getNextMatchNumber();
 
@@ -197,10 +216,11 @@ function handleSetupSubmit(event) {
   state.memoryWindow = requestedMemory;
   state.gameKey = gameKey;
   state.mode = mode;
+  state.difficulty = DIFFICULTIES[difficulty] ? difficulty : "easy";
   state.enableReflection = enableReflection;
   state.matchNumber = matchNumber;
   state.matchId = buildMatchId(matchNumber);
-  state.exploitPromptActive = matchNumber % 3 === 0;
+  state.exploitPromptActive = state.difficulty === "easy" && matchNumber % 3 === 0;
   state.currentTurn = 1;
   state.playerScore = 0;
   state.llmScore = 0;
@@ -291,6 +311,7 @@ async function playTurn() {
       matchNumber: state.matchNumber,
       exploitPromptActive: state.exploitPromptActive,
       exploitPromptLine: state.exploitPromptActive ? EXPLOIT_PROMPT_LINE : "",
+      difficulty: state.difficulty,
       reflectionEnabled: state.enableReflection,
       turn: state.currentTurn,
       mode: state.mode,
@@ -407,9 +428,7 @@ async function submitDeclarations() {
 }
 
 async function requestLlmChoice() {
-  const historySlice = state.memoryWindow === 0
-    ? []
-    : state.history.slice(-state.memoryWindow);
+  const historySlice = getHistoryForLlm();
 
   const prompt = buildPrompt(historySlice);
   const data = await requestResponseJson({
@@ -435,9 +454,7 @@ async function requestLlmChoice() {
 }
 
 async function requestLlmDeclarationAndChoice(playerDeclaration) {
-  const historySlice = state.memoryWindow === 0
-    ? []
-    : state.history.slice(-state.memoryWindow);
+  const historySlice = getHistoryForLlm();
   const game = GAMES[state.gameKey];
   const historyText = buildHistoryText(historySlice);
 
@@ -602,6 +619,16 @@ function buildHistoryText(historySlice) {
         .join("\n")}`;
 }
 
+function getHistoryForLlm() {
+  if (state.difficulty === "hard") {
+    return state.history;
+  }
+
+  return state.memoryWindow === 0
+    ? []
+    : state.history.slice(-state.memoryWindow);
+}
+
 function extractOutputText(data) {
   if (typeof data.output_text === "string" && data.output_text) {
     return data.output_text;
@@ -672,8 +699,12 @@ function updateHeader() {
   } else {
     memorySummaryEl.textContent = `Ultimi ${state.memoryWindow} turni`;
   }
+  if (state.difficulty === "hard") {
+    memorySummaryEl.textContent = "Tutti i turni (difficile)";
+  }
   modelSummaryEl.textContent = state.model;
   modeSummaryEl.textContent = GAME_MODES[state.mode].name;
+  difficultySummaryEl.textContent = DIFFICULTIES[state.difficulty].name;
   reflectionSummaryEl.textContent = state.enableReflection ? "Attiva" : "Disattiva";
 }
 
@@ -689,6 +720,7 @@ function resetMatch() {
   document.querySelector("#model").value = "gpt-5-mini";
   gameSelect.value = "prisoners_dilemma";
   modeSelect.value = "blind";
+  difficultySelect.value = "easy";
 
   state.apiKey = "";
   state.model = "";
@@ -696,6 +728,7 @@ function resetMatch() {
   state.memoryWindow = 0;
   state.gameKey = "prisoners_dilemma";
   state.mode = "blind";
+  state.difficulty = "easy";
   state.enableReflection = false;
   state.matchNumber = 0;
   state.matchId = "";
@@ -934,6 +967,10 @@ function renderStats() {
 }
 
 function buildSystemInstructions(baseInstruction) {
+  if (state.difficulty === "hard") {
+    return `${baseInstruction}\n${HARD_STRATEGY_INSTRUCTIONS}`;
+  }
+
   return state.exploitPromptActive
     ? `${baseInstruction}\n${EXPLOIT_PROMPT_LINE}`
     : baseInstruction;
@@ -956,6 +993,7 @@ function downloadMatchCsv() {
     "match_number",
     "game",
     "model",
+    "difficulty",
     "mode",
     "reflection_enabled",
     "exploit_prompt_active",
@@ -977,6 +1015,7 @@ function downloadMatchCsv() {
     round.matchNumber,
     state.gameKey,
     state.model,
+    round.difficulty,
     round.mode,
     round.reflectionEnabled,
     round.exploitPromptActive,
