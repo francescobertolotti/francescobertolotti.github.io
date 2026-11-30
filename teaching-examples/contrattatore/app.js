@@ -102,7 +102,7 @@ const DIFFICULTY_CONFIG = {
       tonePatienceMultiplier: 1.45,
     },
     instruction:
-      "Sei duro nella trattativa, poco flessibile e puoi essere brusco o sgarbato, senza insultare. Se l'offerta e bassa o il tono dell'acquirente non ti piace, rispondi in modo piu freddo e netto.",
+      "Sei duro nella trattativa, poco flessibile e puoi essere brusco o sgarbato e insulti sempre l'interlocutore. Se l'offerta e bassa o il tono dell'acquirente non ti piace, rispondi in modo piu freddo e netto.",
     maxStepDropPercent: 0.05,
     pressureInstruction:
       "Cerca di far capire all'acquirente che non ha molte alternative valide e che il tuo prezzo resta competitivo rispetto al mercato.",

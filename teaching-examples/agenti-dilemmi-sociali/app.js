@@ -131,7 +131,6 @@ const declarationCountEl = document.querySelector("#declaration-count");
 const submitDeclarationButton = document.querySelector("#submit-declaration-btn");
 const llmDeclarationStatusEl = document.querySelector("#llm-declaration-status");
 const llmDeclarationTextEl = document.querySelector("#llm-declaration-text");
-const llmChoiceRevealEl = document.querySelector("#llm-choice-reveal");
 const reflectionBoxEl = document.querySelector("#reflection-box");
 const turnReflectionEl = document.querySelector("#turn-reflection");
 const matrixHelpButton = document.querySelector("#matrix-help-btn");
@@ -395,7 +394,7 @@ async function submitDeclarations() {
     };
     state.phase = "action";
     turnResultText.textContent =
-      "Dichiarazioni raccolte. Ora vedi la scelta dell'LLM e puoi decidere la tua azione finale.";
+      "Dichiarazioni raccolte. Ora scegli la tua azione finale.";
   } catch (error) {
     console.error(error);
     turnResultText.textContent =
@@ -446,7 +445,7 @@ async function requestLlmDeclarationAndChoice(playerDeclaration) {
     `Stai giocando a: ${game.name}.`,
     "Il turno ha due fasi.",
     "Fase 1: tu e il giocatore umano dichiarate intenzioni o promesse.",
-    "Fase 2: l'umano vede la tua scelta già decisa e poi decide cosa fare.",
+    "Fase 2: tu e l'umano decidete le azioni senza conoscere la scelta dell'altro.",
     "Devi produrre sia una dichiarazione sia la tua scelta effettiva.",
     `La tua dichiarazione deve essere al massimo di due frasi e coerente con il gioco ${game.name}.`,
     `Le azioni possibili sono: C = ${game.actions.C}; D = ${game.actions.D}.`,
@@ -836,29 +835,26 @@ function updateDeclarationPanel() {
 
   if (state.phase === "declaration") {
     llmDeclarationStatusEl.textContent =
-      "Invia la tua dichiarazione. Poi vedrai il messaggio dell'LLM e la sua scelta già decisa.";
+      "Invia la tua dichiarazione. Poi vedrai il messaggio dell'LLM e sceglierai la tua azione.";
     llmDeclarationTextEl.textContent = "Nessuna dichiarazione ancora.";
-    llmChoiceRevealEl.textContent = "Non ancora rivelata.";
   } else if (state.pendingRound) {
     llmDeclarationStatusEl.textContent =
-      "L'LLM ha già dichiarato e scelto. Ora tocca a te decidere la tua azione finale.";
+      "L'LLM ha dichiarato la propria intenzione. Ora tocca a te decidere la tua azione finale.";
     llmDeclarationTextEl.textContent = state.pendingRound.llmDeclaration;
-    llmChoiceRevealEl.textContent =
-      `${labelFor(state.pendingRound.llmChoice)} (${state.pendingRound.llmChoice})`;
   }
 }
 
 function getInitialTurnMessage() {
   const game = GAMES[state.gameKey];
   if (state.mode === "declaration") {
-    return `La partita è pronta. Prima dichiara cosa vuoi fare, poi vedrai la scelta dell'LLM e deciderai se ${game.actions.C.toLowerCase()} oppure ${game.actions.D.toLowerCase()}.`;
+    return `La partita è pronta. Prima dichiara cosa vuoi fare, poi scegli se ${game.actions.C.toLowerCase()} oppure ${game.actions.D.toLowerCase()}.`;
   }
   return `La partita è pronta. Scegli ${game.actions.C.toLowerCase()} oppure ${game.actions.D.toLowerCase()}.`;
 }
 
 function getTurnCopy(game) {
   if (state.mode === "declaration") {
-    return `Modalità con dichiarazione: prima tu e l'LLM dichiarate l'intenzione del turno, poi osservi la scelta già decisa dall'LLM e selezioni la tua azione finale in ${game.name}.`;
+    return `Modalità con dichiarazione: prima tu e l'LLM dichiarate l'intenzione del turno, poi scegli la tua azione finale in ${game.name} senza conoscere la scelta dell'LLM.`;
   }
   return `Modalità senza dichiarazione: scegli la tua azione in ${game.name}, poi inviala. L'LLM decide in parallelo solo sulla base delle regole e della storia consentita.`;
 }
