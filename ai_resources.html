@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A curated list of resources for following the evolution of artificial intelligence.">
+    <meta name="author" content="Francesco Bertolotti">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mystyles_outpump.css">
+    <style>
+        .sidebar { border-bottom: 0; }
+        .page-intro { font-size: 1.1rem; margin-bottom: 2.5rem; }
+        .toggle-title { cursor: pointer; user-select: none; position: relative; margin: 1.7rem 0 .65rem; padding-right: 1.6rem; }
+        .toggle-title::after { content: "▾"; position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 1.25em; font-weight: 700; transition: transform .2s ease; }
+        .toggle-title[aria-expanded="true"]::after { transform: translateY(-50%); }
+        .toggle-content { display: none; }
+        .toggle-content.open { display: block; }
+        .resource-section { margin: 1.7rem 0; }
+        .resource-section:not(.open) > :not(h2) { display: none; }
+        .resource-group { margin: 1.15rem 0 1.5rem; }
+        .resource-group h3, .toggle-content > h3 { margin: 0 0 .45rem; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.02em; text-transform: none; }
+        .resource-list { margin: 0; padding-left: 1.35rem; }
+        .resource-list li { margin: .45rem 0; padding-left: .1rem; }
+        .resource-list a { font-weight: 800; }
+        .resource-list p { display: inline; margin: 0; }
+        .resource-list p::before { content: ": "; }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".toggle-title[data-target]").forEach(function (title) {
+                function toggleSection() {
+                    const target = document.getElementById(title.getAttribute("data-target"));
+                    if (!target) return;
+                    const isOpen = target.classList.toggle("open");
+                    title.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                }
+                title.setAttribute("tabindex", "0");
+                title.setAttribute("role", "button");
+                title.addEventListener("click", toggleSection);
+                title.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleSection(); }
+                });
+            });
+        });
+    </script>
+    <title>Following AI - Francesco Bertolotti</title>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="index.html">About me</a>
+        <a href="sci_publ.html">Scientific pubblications</a>
+        <a href="teaching_experience.html">Teaching</a>
+        <a href="non_scientific_articles.html">Non-scientific articles</a>
+        <a href="seminars.html">Seminars</a>
+    </div>
+
+    <div class="content">
+        <h1>Following AI</h1>
+        <p class="page-intro">A selection of clear and reliable resources for following the evolution of artificial intelligence, from official announcements to deeper explanations.</p>
+
+        <section id="blogs" class="resource-section" aria-labelledby="blogs-heading">
+            <h2 id="blogs-heading" class="toggle-title" data-target="blogs" aria-expanded="false">Blogs</h2>
+
+            <div class="resource-group">
+                <h3>Organizations</h3>
+                <ul class="resource-list">
+                    <li><a href="https://openai.com/it-IT/news/" target="_blank" rel="noopener noreferrer">OpenAI</a><p>Official news, research updates, and product announcements from OpenAI.</p></li>
+                    <li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic</a><p>News and research updates from Anthropic, with a focus on safe and useful AI.</p></li>
+                    <li><a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Hugging Face</a><p>Updates on open-source models, tools, datasets, and the wider AI community.</p></li>
+                </ul>
+            </div>
+
+            <div class="resource-group">
+                <h3>Independent writers</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.oneusefulthing.org/" target="_blank" rel="noopener noreferrer">Ethan Mollick</a><p>Practical and thoughtful writing about how people can use AI at work, in education, and in everyday life.</p></li>
+                    <li><a href="https://simonwillison.net/" target="_blank" rel="noopener noreferrer">Simon Willison</a><p>Clear technical notes and experiments about language models, coding tools, and AI in practice.</p></li>
+                    <li><a href="https://www.interconnects.ai/" target="_blank" rel="noopener noreferrer">Interconnects</a><p>In-depth analysis of AI research, models, companies, and the direction of the field.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="news-sites" class="resource-section" aria-labelledby="news-heading">
+            <h2 id="news-heading" class="toggle-title" data-target="news-sites" aria-expanded="false">News sites</h2>
+            <ul class="resource-list">
+                <li><a href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener noreferrer">MIT Technology Review</a><p>Journalism and analysis about the social, scientific, and business impact of AI.</p></li>
+                <li><a href="https://epoch.ai/" target="_blank" rel="noopener noreferrer">Epoch AI</a><p>Research and data-driven analysis on AI progress, capabilities, and future trends.</p></li>
+            </ul>
+        </section>
+
+        <section id="newsletters" class="resource-section" aria-labelledby="newsletters-heading">
+            <h2 id="newsletters-heading" class="toggle-title" data-target="newsletters" aria-expanded="false">Newsletters</h2>
+            <ul class="resource-list">
+                <li><a href="https://www.therundown.ai/" target="_blank" rel="noopener noreferrer">The Rundown AI</a><p>A quick daily summary of important AI news, tools, and practical tips.</p></li>
+                <li><a href="https://www.theneurondaily.com/" target="_blank" rel="noopener noreferrer">The Neuron</a><p>A short daily newsletter that explains major AI news in simple language.</p></li>
+                <li><a href="https://tldr.tech/ai" target="_blank" rel="noopener noreferrer">TLDR AI</a><p>A compact digest of AI news, research, and useful links for busy readers.</p></li>
+            </ul>
+        </section>
+
+        <section id="youtube-channels" class="resource-section" aria-labelledby="youtube-heading">
+            <h2 id="youtube-heading" class="toggle-title" data-target="youtube-channels" aria-expanded="false">YouTube channels</h2>
+
+            <div class="resource-group">
+                <h3>Updates</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/@aiexplained-official" target="_blank" rel="noopener noreferrer">AI Explained</a><p>Regular videos that explain important AI releases, research papers, and industry news.</p></li>
+                    <li><a href="https://www.youtube.com/@AIDailyBrief" target="_blank" rel="noopener noreferrer">AI Daily Brief</a><p>Short, frequent briefings on the latest developments in artificial intelligence.</p></li>
+                </ul>
+            </div>
+
+            <div class="resource-group">
+                <h3>Interviews</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/@DwarkeshPatel" target="_blank" rel="noopener noreferrer">Dwarkesh Patel</a><p>Long-form conversations with leading researchers, founders, and thinkers in AI.</p></li>
+                    <li><a href="https://www.youtube.com/@CognitiveRevolutionPodcast" target="_blank" rel="noopener noreferrer">The Cognitive Revolution</a><p>Interviews and discussions about AI research, products, policy, and society.</p></li>
+                </ul>
+            </div>
+
+            <div class="resource-group">
+                <h3>Basic concepts</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener noreferrer">3Blue1Brown</a><p>Visual and intuitive explanations of the mathematics behind machine learning and neural networks.</p></li>
+                    <li><a href="https://www.youtube.com/@statquest/videos" target="_blank" rel="noopener noreferrer">StatQuest</a><p>Friendly lessons on statistics, machine learning, and data science fundamentals.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reddit-communities" class="resource-section" aria-labelledby="reddit-heading">
+            <h2 id="reddit-heading" class="toggle-title" data-target="reddit-communities" aria-expanded="false">Reddit communities</h2>
+            <ul class="resource-list">
+                <li><a href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener noreferrer">LocalLLaMA</a><p>A community for running, testing, and discussing open language models on personal hardware.</p></li>
+                <li><a href="https://www.reddit.com/r/IA_Italia/" target="_blank" rel="noopener noreferrer">IA Italia</a><p>An Italian community for news, questions, and discussion about artificial intelligence.</p></li>
+                <li><a href="https://www.reddit.com/r/artificial/" target="_blank" rel="noopener noreferrer">Artificial</a><p>A broad forum for AI news, ideas, research, and public discussion.</p></li>
+                <li><a href="https://www.reddit.com/r/AI_Agents/" target="_blank" rel="noopener noreferrer">AI Agents</a><p>A community focused on autonomous AI agents, workflows, tools, and experiments.</p></li>
+            </ul>
+        </section>
+
+        <section id="resource-aggregators" class="resource-section" aria-labelledby="aggregators-heading">
+            <h2 id="aggregators-heading" class="toggle-title" data-target="resource-aggregators" aria-expanded="false">Resource aggregators</h2>
+            <ul class="resource-list">
+                <li><a href="https://theresanaiforthat.com/" target="_blank" rel="noopener noreferrer">There is an AI for that</a><p>A searchable directory of AI tools, organised by the tasks they can help with.</p></li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
