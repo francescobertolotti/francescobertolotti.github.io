@@ -1,0 +1,101 @@
+<!doctype html> <!-- Dichiara il documento come HTML5 per i browser moderni. -->
+<html lang="it"> <!-- Imposta l'italiano come lingua principale per accessibilità e indicizzazione. -->
+<head> <!-- Inizia i metadati non visibili della pagina. -->
+  <meta charset="utf-8"> <!-- Permette la corretta visualizzazione di accenti e caratteri italiani. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adatta la larghezza al dispositivo, indispensabile su mobile. -->
+  <meta name="description" content="Un'esplorazione interattiva di Alan Turing, Enigma e la nascita del pensiero computazionale."> <!-- Riassume la pagina per motori di ricerca e condivisioni. -->
+  <title>Storia dell'informatica — Turing e Enigma</title> <!-- Definisce il testo della scheda del browser. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Avvia prima la connessione al servizio che fornisce i caratteri. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Abilita il caricamento dei file di font da Google con CORS. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> <!-- Carica un serif narrativo e un sans serif leggibile. -->
+  <link rel="stylesheet" href="styles.css"> <!-- Collega il foglio di stile locale, compatibile con GitHub Pages. -->
+</head> <!-- Conclude i metadati della pagina. -->
+<body> <!-- Inizia il contenuto che il visitatore vede. -->
+  <a class="skip-link" href="#mappa">Salta alla mappa</a> <!-- Offre un passaggio diretto alla navigazione principale per tastiera e screen reader. -->
+  <main> <!-- Racchiude il contenuto centrale e semantico della pagina. -->
+    <section class="hero" aria-labelledby="titolo"> <!-- Crea la scena iniziale con un titolo collegato semanticamente. -->
+      <img class="hero__image" src="pics/turing-enigma/bletchley-bombe-hero.png" alt="Illustrazione di una macchina crittoanalitica elettromeccanica in una stanza buia, ispirata a Bletchley Park."> <!-- Mostra l'immagine locale con una descrizione utile, non decorativa. -->
+      <div class="hero__shade" aria-hidden="true"></div> <!-- Aggiunge un velo visivo per mantenere leggibile il testo senza contenuto aggiuntivo. -->
+      <div class="hero__content"> <!-- Raggruppa il testo introduttivo sopra l'immagine. -->
+        <h1 id="titolo">Dove una macchina impara a seguire una regola</h1> <!-- Espone la domanda narrativa centrale senza un sottotitolo. -->
+        <p class="hero__lead">Nel 1936 Alan Turing immagina una macchina astratta. Pochi anni dopo, a Bletchley Park, idee simili aiutano a trasformare messaggi cifrati in ipotesi da mettere alla prova.</p> <!-- Collega in modo prudente teoria e crittoanalisi, senza equipararle. -->
+      </div> <!-- Conclude il gruppo testuale della scena iniziale. -->
+    </section> <!-- Conclude la scena introduttiva. -->
+    <section class="map" id="mappa" aria-labelledby="mappa-titolo"> <!-- Inizia la mappa, destinazione del collegamento di salto. -->
+      <div class="map__heading"> <!-- Organizza l'intestazione della mappa senza usare un contenitore-card. -->
+        <h2 id="mappa-titolo">Il sentiero del calcolo moderno</h2> <!-- Nomina il percorso senza aggiungere un sopratitolo. -->
+      </div> <!-- Conclude l'intestazione della mappa. -->
+      <div class="map__scene"> <!-- Contiene sentiero e tappe in una scena posizionabile. -->
+        <svg class="map__path" viewBox="0 0 1000 1040" preserveAspectRatio="none" aria-hidden="true"> <!-- Disegna il sentiero come decorazione scalabile e abbastanza lungo per le nuove tappe. -->
+          <path d="M 92 80 C 300 120, 145 270, 370 250 S 525 100, 655 350 S 830 520, 920 480 S 765 680, 515 630 S 300 825, 92 960" /> <!-- Traccia un percorso che parte in alto nel 1936 e scende nel tempo. -->
+        </svg> <!-- Conclude il disegno vettoriale decorativo. -->
+        <ol class="timeline"> <!-- Esprime l'ordine cronologico anche nella struttura HTML. -->
+          <li class="timeline__item timeline__item--one"> <!-- Definisce il primo luogo, corrispondente al 1936. -->
+            <a class="timeline__node" href="turing-machine.html"> <!-- Porta a una pagina statica autonoma con i dettagli della prima tappa. -->
+              <span class="timeline__year">1936</span> <!-- Mostra l'anno della tappa. -->
+              <span class="timeline__name">La macchina immaginata</span> <!-- Nomina la tappa in linguaggio narrativo. -->
+            </a> <!-- Conclude il collegamento della prima tappa. -->
+          </li> <!-- Conclude il primo elemento dell'elenco. -->
+          <li class="timeline__item timeline__item--two"> <!-- Definisce il secondo luogo, corrispondente all'inizio della guerra. -->
+            <a class="timeline__node" href="enigma.html"> <!-- Porta a una pagina statica autonoma con i dettagli di Enigma. -->
+              <span class="timeline__year">1939</span> <!-- Mostra l'anno della seconda tappa. -->
+              <span class="timeline__name">La rete di Enigma</span> <!-- Nomina il problema crittografico, non una persona isolata. -->
+            </a> <!-- Conclude il collegamento della seconda tappa. -->
+          </li> <!-- Conclude il secondo elemento dell'elenco. -->
+          <li class="timeline__item timeline__item--three"> <!-- Definisce il terzo luogo, corrispondente alla Bombe. -->
+            <a class="timeline__node" href="bombe.html"> <!-- Porta a una pagina statica autonoma con i dettagli della Bombe. -->
+              <span class="timeline__year">1940</span> <!-- Mostra l'anno della terza tappa. -->
+              <span class="timeline__name">La Bombe ascolta le contraddizioni</span> <!-- Descrive con accuratezza l'idea di eliminare configurazioni incompatibili. -->
+            </a> <!-- Conclude il collegamento della terza tappa. -->
+          </li> <!-- Conclude il terzo elemento dell'elenco. -->
+          <li class="timeline__item timeline__item--four"> <!-- Definisce la tappa del Mark I. -->
+            <a class="timeline__node" href="mark-i.html"> <!-- Porta alla pagina autonoma sul Mark I. -->
+              <span class="timeline__year">1944</span> <!-- Mostra l'anno di installazione del Mark I. -->
+              <span class="timeline__name">Harvard Mark I</span> <!-- Nomina la macchina elettromeccanica. -->
+            </a> <!-- Conclude il collegamento del Mark I. -->
+          </li> <!-- Conclude la quarta tappa. -->
+          <li class="timeline__item timeline__item--five"> <!-- Definisce la tappa dell'architettura EDVAC. -->
+            <a class="timeline__node" href="von-neumann.html"> <!-- Porta alla pagina autonoma sull'architettura di von Neumann. -->
+              <span class="timeline__year">1945</span> <!-- Mostra l'anno della bozza sull'EDVAC. -->
+              <span class="timeline__name">Il programma nella memoria</span> <!-- Nomina l'idea architetturale invece di attribuirle una macchina singola. -->
+            </a> <!-- Conclude il collegamento dell'architettura EDVAC. -->
+          </li> <!-- Conclude la quinta tappa. -->
+          <li class="timeline__item timeline__item--six"> <!-- Definisce la tappa dell'ENIAC. -->
+            <a class="timeline__node" href="eniac.html"> <!-- Porta alla pagina autonoma sull'ENIAC. -->
+              <span class="timeline__year">1946</span> <!-- Mostra l'anno della presentazione pubblica dell'ENIAC. -->
+              <span class="timeline__name">ENIAC e il calcolo elettronico</span> <!-- Nomina la svolta elettronica. -->
+            </a> <!-- Conclude il collegamento dell'ENIAC. -->
+          </li> <!-- Conclude la sesta tappa. -->
+          <li class="timeline__item timeline__item--seven"> <!-- Definisce la tappa del transistor. -->
+            <a class="timeline__node" href="transistor.html"> <!-- Porta alla pagina autonoma sul passaggio ai transistor. -->
+              <span class="timeline__year">1947</span> <!-- Mostra l'anno del primo transistor. -->
+              <span class="timeline__name">Dalle valvole ai transistor</span> <!-- Nomina il cambio di tecnologia elettronica. -->
+            </a> <!-- Conclude il collegamento sui transistor. -->
+          </li> <!-- Conclude la settima tappa. -->
+          <li class="timeline__item timeline__item--eight"> <!-- Definisce la tappa del Manchester Baby. -->
+            <a class="timeline__node" href="manchester-baby.html"> <!-- Porta alla pagina autonoma sul Manchester Baby. -->
+              <span class="timeline__year">1948</span> <!-- Mostra l'anno del primo programma eseguito dal Baby. -->
+              <span class="timeline__name">Manchester Baby</span> <!-- Nomina la macchina sperimentale a programma memorizzato. -->
+            </a> <!-- Conclude il collegamento del Manchester Baby. -->
+          </li> <!-- Conclude l'ottava tappa. -->
+          <li class="timeline__item timeline__item--nine"> <!-- Definisce la tappa del circuito integrato. -->
+            <a class="timeline__node" href="integrated-circuit.html"> <!-- Porta alla pagina autonoma sul chip integrato. -->
+              <span class="timeline__year">1958</span> <!-- Mostra l'anno del primo circuito integrato funzionante. -->
+              <span class="timeline__name">Dal transistor al chip integrato</span> <!-- Nomina la nuova scala della miniaturizzazione. -->
+            </a> <!-- Conclude il collegamento sul chip integrato. -->
+          </li> <!-- Conclude la nona tappa. -->
+          <li class="timeline__item timeline__item--ten"> <!-- Definisce la tappa sulla legge di Moore. -->
+            <a class="timeline__node" href="moore-law.html"> <!-- Porta alla pagina autonoma sulla crescita della potenza computazionale. -->
+              <span class="timeline__year">1965</span> <!-- Mostra l'anno in cui Moore formula la sua osservazione. -->
+              <span class="timeline__name">La crescita della potenza computazionale</span> <!-- Nomina il capitolo che collega chip, transistor e core. -->
+            </a> <!-- Conclude il collegamento sulla legge di Moore. -->
+          </li> <!-- Conclude la decima tappa. -->
+        </ol> <!-- Conclude la lista cronologica. -->
+      </div> <!-- Conclude la scena della mappa. -->
+    </section> <!-- Conclude la mappa interattiva. -->
+    <section class="question" aria-labelledby="domanda-titolo"> <!-- Aggiunge una domanda didattica che invita alla discussione. -->
+      <h2 id="domanda-titolo">Una procedura è già una forma di pensiero?</h2> <!-- Propone il nodo filosofico lasciato aperto dall'esplorazione. -->
+    </section> <!-- Conclude la domanda didattica. -->
+  </main> <!-- Conclude il contenuto principale. -->
+</body> <!-- Conclude il contenuto visibile del documento. -->
+</html> <!-- Conclude il documento HTML. -->

@@ -1,0 +1,327 @@
+:root { /* Definisce le variabili cromatiche riusabili dell'interfaccia. */
+  --night: #0b1018; /* Mantiene lo sfondo quasi nero e bluastro. */
+  --slate: #182330; /* Offre un secondo tono scuro per le superfici ambientali. */
+  --ivory: #e5e0d3; /* È il primo e principale colore del testo. */
+  --brass: #b99a61; /* È il secondo e unico colore d'accento per il testo. */
+  --line: rgba(229, 224, 211, 0.28); /* Crea linee sottili senza un bordo pieno. */
+} /* Conclude le variabili globali. */
+* { /* Seleziona ogni elemento della pagina. */
+  box-sizing: border-box; /* Fa includere bordi e spaziatura nel calcolo delle dimensioni. */
+} /* Conclude la regola universale. */
+html { /* Imposta i comportamenti globali del documento. */
+  scroll-behavior: smooth; /* Rende graduale il passaggio verso gli ancoraggi interni. */
+  background: var(--night); /* Evita lampi bianchi oltre la fine della pagina. */
+} /* Conclude la regola del documento. */
+body { /* Imposta il corpo visibile della pagina. */
+  margin: 0; /* Elimina il margine predefinito del browser. */
+  background: var(--night); /* Mantiene l'intera esperienza su un fondo notturno. */
+  color: var(--ivory); /* Applica il primo dei due colori testuali consentiti. */
+  font-family: "Source Sans 3", sans-serif; /* Usa un carattere lineare leggibile per il testo. */
+  font-size: 1rem; /* Parte da una dimensione accessibile di sedici pixel equivalenti. */
+  line-height: 1.6; /* Dà respiro ai paragrafi. */
+} /* Conclude la regola del corpo pagina. */
+h1, h2, p { /* Seleziona titoli e paragrafi usati nel documento. */
+  margin-top: 0; /* Evita spazi superiori incoerenti generati dal browser. */
+} /* Conclude la normalizzazione dei margini superiori. */
+h1, h2 { /* Seleziona i titoli principali. */
+  font-family: "Cormorant Garamond", Georgia, serif; /* Usa un serif evocativo, ma leggibile. */
+  font-weight: 600; /* Rende il disegno del carattere abbastanza saldo sul fondo scuro. */
+  letter-spacing: 0.01em; /* Apre appena il ritmo dei titoli. */
+  line-height: 0.98; /* Mantiene i titoli compatti e incisivi. */
+} /* Conclude la regola comune ai titoli. */
+a { /* Seleziona tutti i collegamenti. */
+  color: inherit; /* Evita un terzo colore testuale predefinito dei browser. */
+} /* Conclude la regola dei collegamenti. */
+.skip-link { /* Definisce il collegamento visibile solo durante la navigazione da tastiera. */
+  position: fixed; /* Lo mantiene in una posizione prevedibile durante lo scorrimento. */
+  top: 0.75rem; /* Lo separa leggermente dal bordo alto. */
+  left: 0.75rem; /* Lo separa leggermente dal bordo sinistro. */
+  z-index: 10; /* Lo pone sopra la scena iniziale quando riceve il focus. */
+  transform: translateY(-180%); /* Lo nasconde finché non serve. */
+  color: var(--night); /* Garantisce contrasto sul suo fondo chiaro. */
+  background: var(--ivory); /* Rende il collegamento chiaramente leggibile al focus. */
+  padding: 0.5rem 0.75rem; /* Crea un bersaglio di interazione comodo. */
+} /* Conclude la regola del collegamento di salto. */
+.skip-link:focus { /* Agisce quando il collegamento riceve il focus da tastiera. */
+  transform: translateY(0); /* Rivela il collegamento solo nel momento necessario. */
+} /* Conclude la regola di focus del salto. */
+.hero { /* Costruisce la scena visiva di apertura. */
+  position: relative; /* Crea il riferimento per immagine, velo e testo sovrapposti. */
+  min-height: min(48rem, 100svh); /* Occupando quasi lo schermo, introduce l'esplorazione. */
+  display: grid; /* Permette di sovrapporre ordinatamente gli elementi della scena. */
+  overflow: clip; /* Taglia gli elementi fuori scena senza creare barre di scorrimento. */
+  border-bottom: 1px solid var(--line); /* Separa la scena con una linea e non con una card. */
+} /* Conclude la regola della scena iniziale. */
+.hero__image, .hero__shade, .hero__content { /* Seleziona i tre livelli sovrapposti della scena. */
+  grid-area: 1 / 1; /* Colloca ogni livello nella stessa cella della griglia. */
+} /* Conclude la sovrapposizione dei livelli. */
+.hero__image { /* Regola l'immagine originale di Bletchley Park. */
+  width: 100%; /* Fa coprire all'immagine tutta la larghezza disponibile. */
+  height: 100%; /* Fa coprire all'immagine tutta l'altezza della scena. */
+  object-fit: cover; /* Mantiene l'immagine piena senza deformarla. */
+  object-position: 68% center; /* Conserva la macchina sulla destra e il buio per il testo a sinistra. */
+  opacity: 0.88; /* Fonde l'immagine con l'atmosfera scura della pagina. */
+} /* Conclude la regola dell'immagine principale. */
+.hero__shade { /* Crea un velo graduato sopra l'illustrazione. */
+  background: linear-gradient(90deg, rgba(11, 16, 24, 1) 0%, rgba(11, 16, 24, 0.91) 47%, rgba(11, 16, 24, 0.24) 82%); /* Aumenta il contrasto del titolo senza racchiuderlo in un pannello. */
+} /* Conclude la regola del velo. */
+.hero__content { /* Posiziona e dimensiona il testo della scena. */
+  position: relative; /* Crea un livello esplicito sopra immagine e velo. */
+  z-index: 1; /* Garantisce che il testo resti davanti agli strati scuri. */
+  align-self: end; /* Porta il testo verso il bordo basso della scena. */
+  width: min(43rem, calc(100% - 3rem)); /* Mantiene una misura di lettura controllata. */
+  margin: 0 0 clamp(3rem, 9vw, 8rem) clamp(1.5rem, 9vw, 10rem); /* Allinea il testo a una griglia ariosa. */
+} /* Conclude la regola del contenuto iniziale. */
+.timeline__year { /* Seleziona gli anni all'interno delle tappe della cronologia. */
+  margin-bottom: 0.75rem; /* Separa la data dal contenuto che introduce. */
+  color: var(--brass); /* Usa il secondo colore testuale per i riferimenti temporali. */
+  font-size: 0.875rem; /* Mantiene la data subordinata ma sempre leggibile. */
+  font-weight: 600; /* Le dà una presenza sufficiente sul fondo. */
+  letter-spacing: 0.14em; /* Richiama i dettagli tipografici di un archivio. */
+  text-transform: uppercase; /* Distingue le date dal testo narrativo. */
+} /* Conclude la regola dei riferimenti temporali. */
+.hero h1 { /* Dimensiona il solo titolo principale della pagina. */
+  max-width: 11ch; /* Produce un blocco di parole verticale e contemplativo. */
+  margin-bottom: 1.5rem; /* Separa con chiarezza titolo e testo introduttivo. */
+  font-size: clamp(3.5rem, 9vw, 7.5rem); /* Scala il titolo tra telefoni e schermi grandi. */
+  text-shadow: 0 0 1.5rem rgba(11, 16, 24, 0.95); /* Rafforza la leggibilità del titolo sui dettagli luminosi dell'immagine. */
+} /* Conclude la regola del titolo principale. */
+.hero__lead { /* Regola il paragrafo introduttivo della scena. */
+  max-width: 39rem; /* Evita righe troppo lunghe. */
+  margin-bottom: 2rem; /* Separa il testo dal collegamento di avanzamento. */
+  font-size: clamp(1.05rem, 2vw, 1.25rem); /* Conserva una lettura comoda a ogni dimensione. */
+} /* Conclude la regola del testo introduttivo. */
+.text-link, .source-link { /* Seleziona i collegamenti testuali principali. */
+  color: var(--brass); /* Conserva l'accento cromatico limitato a due colori di font. */
+  font-weight: 600; /* Distingue il collegamento dal testo corrente. */
+  text-decoration-color: currentColor; /* Fa coincidere il tratto del link con il suo testo. */
+  text-underline-offset: 0.35em; /* Allontana il sottolineato per una lettura più raffinata. */
+} /* Conclude la regola dei collegamenti testuali. */
+.map, .detail, .question { /* Applica una larghezza comune alle sezioni narrative successive. */
+  width: min(80rem, calc(100% - 3rem)); /* Mantiene spazio laterale su ogni schermo. */
+  margin-inline: auto; /* Centra le sezioni nel documento. */
+} /* Conclude la regola delle sezioni narrative. */
+.map { /* Imposta lo spazio della zona esplorabile. */
+  padding-block: clamp(5rem, 12vw, 10rem); /* Crea una pausa ampia dopo la scena iniziale. */
+} /* Conclude la regola della mappa. */
+.map__heading { /* Separa il titolo della mappa dalla sua geografia. */
+  max-width: 39rem; /* Mantiene il titolo su una misura narrativa. */
+  margin-bottom: 4rem; /* Lascia spazio al sentiero sottostante. */
+} /* Conclude la regola dell'intestazione della mappa. */
+.map h2, .question h2, .detail-page h1 { /* Dimensiona i titoli delle sezioni interne e delle pagine di dettaglio. */
+  margin-bottom: 0; /* Lascia ai singoli blocchi il controllo dello spazio successivo. */
+  font-size: clamp(2.5rem, 6vw, 5rem); /* Dà ai titoli una gerarchia netta senza eccessi. */
+} /* Conclude la regola dei titoli di sezione. */
+.map__scene { /* Crea il piano di riferimento per sentiero e nodi. */
+  position: relative; /* Permette il posizionamento controllato degli elementi della mappa. */
+  min-height: 86rem; /* Mantiene spazio sufficiente a un percorso che può continuare a crescere. */
+  background: radial-gradient(circle at 15% 70%, rgba(185, 154, 97, 0.12), transparent 26%), radial-gradient(circle at 80% 22%, rgba(229, 224, 211, 0.09), transparent 18%); /* Suggerisce rilievi e bagliori senza creare un riquadro. */
+} /* Conclude la regola della scena cartografica. */
+.map__path { /* Regola il disegno SVG del sentiero. */
+  position: absolute; /* Lo libera dal flusso per farlo correre sotto le tappe. */
+  inset: 0; /* Lo estende a tutta la scena della mappa. */
+  width: 100%; /* Fa corrispondere il disegno alla larghezza della scena. */
+  height: 100%; /* Fa corrispondere il disegno all'altezza della scena. */
+  fill: none; /* Impedisce il riempimento della curva. */
+  stroke: var(--brass); /* Usa l'ottone come traccia del percorso nel tempo. */
+  stroke-width: 1.25; /* Mantiene il sentiero sottile e non illustrativamente pesante. */
+  stroke-dasharray: 3 7; /* Rende il percorso una traccia da scoprire, non un binario rigido. */
+  display: none; /* Nasconde la curva imprecisa sostituita da una traccia verticale allineata ai nodi. */
+} /* Conclude la regola del sentiero. */
+.timeline { /* Regola l'elenco che contiene le tappe ordinate. */
+  position: relative; /* Crea il contesto di posizionamento per ogni tappa. */
+  height: 86rem; /* Fa coincidere l'area dell'elenco con la lunga scena della mappa. */
+  margin: 0; /* Rimuove il margine predefinito dell'elenco. */
+  padding: 0; /* Rimuove il rientro predefinito dell'elenco. */
+  list-style: none; /* Elimina i numeri, poiché gli anni già comunicano l'ordine. */
+} /* Conclude la regola dell'elenco temporale. */
+.timeline::before { /* Disegna il sentiero verticale che unisce tutte le epoche. */
+  position: absolute; /* Lo colloca indipendentemente dai nodi laterali. */
+  top: 4%; /* Lo fa partire in corrispondenza della prima tappa. */
+  bottom: 4%; /* Lo fa terminare in corrispondenza dell'ultima tappa. */
+  left: 50%; /* Lo mantiene esattamente al centro della mappa. */
+  border-left: 1px dashed var(--brass); /* Rende il percorso continuo e leggibile. */
+  content: ""; /* Crea il pseudo-elemento decorativo. */
+} /* Conclude la regola della traccia verticale. */
+.timeline__item { /* Regola la base di ogni luogo nella mappa. */
+  position: absolute; /* Permette al luogo di seguire la curva del sentiero. */
+} /* Conclude la regola di ogni tappa. */
+.timeline__item--one { /* Posiziona la prima tappa, la più antica, in alto. */
+  left: calc(50% + 1.5rem); /* Allinea il primo nodo al lato destro della traccia centrale. */
+  top: 7%; /* Colloca il 1936 all'inizio superiore del viaggio. */
+} /* Conclude la posizione della prima tappa. */
+.timeline__item--two { /* Posiziona la seconda tappa più in basso nel tempo. */
+  right: calc(50% + 1.5rem); /* Allinea il secondo nodo al lato sinistro della traccia centrale. */
+  top: 18%; /* La porta sul secondo tratto discendente della curva. */
+} /* Conclude la posizione della seconda tappa. */
+.timeline__item--three { /* Posiziona la terza tappa dopo Enigma. */
+  left: calc(50% + 1.5rem); /* Alterna il nodo sul lato destro della traccia centrale. */
+  top: 30%; /* La colloca più in basso, rispettando la sequenza temporale. */
+} /* Conclude la posizione della terza tappa. */
+.timeline__item--four { /* Posiziona la quarta tappa nella parte mediana del percorso. */
+  right: calc(50% + 1.5rem); /* Alterna il nodo sul lato sinistro della traccia centrale. */
+  top: 42%; /* La colloca dopo il primo tornante del sentiero. */
+} /* Conclude la posizione della quarta tappa. */
+.timeline__item--five { /* Posiziona la quinta tappa dopo il Mark I. */
+  left: calc(50% + 1.5rem); /* Alterna il nodo sul lato destro della traccia centrale. */
+  top: 54%; /* La colloca più in basso lungo la curva. */
+} /* Conclude la posizione della quinta tappa. */
+.timeline__item--six { /* Posiziona la sesta tappa nel tratto successivo della cronologia. */
+  right: calc(50% + 1.5rem); /* Alterna il nodo sul lato sinistro della traccia centrale. */
+  top: 66%; /* La colloca dopo l'architettura EDVAC. */
+} /* Conclude la posizione della sesta tappa. */
+.timeline__item--seven { /* Posiziona la settima tappa prima del Baby. */
+  left: calc(50% + 1.5rem); /* Alterna il nodo sul lato destro della traccia centrale. */
+  top: 78%; /* La colloca dopo ENIAC e prima del Baby. */
+} /* Conclude la posizione della settima tappa. */
+.timeline__item--eight { /* Posiziona l'ottava tappa, la più recente per ora. */
+  right: calc(50% + 1.5rem); /* Alterna il nodo sul lato sinistro della traccia centrale. */
+  top: 90%; /* La colloca in fondo al percorso temporale. */
+} /* Conclude la posizione dell'ottava tappa. */
+.timeline__item--nine { /* Posiziona la nona tappa, il chip integrato. */
+  left: calc(50% + 1.5rem); /* Alterna il nodo sul lato destro della traccia centrale. */
+  top: 96%; /* La colloca dopo il Manchester Baby in fondo al percorso. */
+} /* Conclude la posizione della nona tappa. */
+.timeline__item--ten { /* Posiziona la decima tappa, dedicata alla legge di Moore. */
+  right: calc(50% + 1.5rem); /* Alterna il nodo sul lato sinistro della traccia centrale. */
+  top: 96%; /* La colloca come tappa più recente della sequenza corrente. */
+} /* Conclude la posizione della decima tappa. */
+.timeline__node { /* Regola ciascun pulsante-luogo della cronologia. */
+  display: grid; /* Dispone anno e nome in due righe ordinate. */
+  gap: 0.35rem; /* Separa con misura i due livelli di testo. */
+  width: min(18rem, 38vw); /* Mantiene nodi ampi e leggibili ai lati della traccia. */
+  padding: 0; /* Elimina l'aspetto di bottone riempito. */
+  border-left: 1px solid var(--line); /* Crea un segno lineare che ancora il nodo alla mappa. */
+  background: transparent; /* Lascia visibile il paesaggio dietro il nodo. */
+  color: var(--ivory); /* Mantiene il nome nel colore principale del testo. */
+  font: inherit; /* Eredita il carattere sans serif del testo. */
+  text-align: left; /* Preserva un allineamento da annotazione cartografica. */
+  text-decoration: none; /* Evita il sottolineato predefinito senza eliminare l'aspetto di collegamento al focus. */
+  transition: border-color 180ms ease, transform 180ms ease; /* Anima solo i segnali utili di interazione. */
+} /* Conclude la regola del nodo temporale. */
+.timeline__item--two .timeline__node, .timeline__item--four .timeline__node, .timeline__item--six .timeline__node, .timeline__item--eight .timeline__node { /* Seleziona i nodi disposti a sinistra del sentiero. */
+  border-right: 1px solid var(--line); /* Ancora i nodi sinistri alla traccia con una linea sottile. */
+  border-left: 0; /* Evita una linea sul lato esterno del nodo. */
+  text-align: right; /* Rivolge il testo verso il sentiero centrale. */
+} /* Conclude la regola dei nodi sinistri. */
+.timeline__node:hover, .timeline__node:focus-visible, .timeline__node.is-active { /* Riunisce gli stati di scoperta, tastiera e selezione. */
+  border-left-color: var(--brass); /* Evidenzia la tappa con l'unico accento cromatico. */
+  transform: translateX(0.35rem); /* Fa avanzare leggermente la tappa senza effetti invasivi. */
+} /* Conclude la regola degli stati del nodo. */
+.timeline__name { /* Regola il nome della tappa. */
+  font-family: "Cormorant Garamond", Georgia, serif; /* Dà ai luoghi un tono narrativo. */
+  font-size: clamp(1.35rem, 2.7vw, 2rem); /* Li rende riconoscibili anche a distanza. */
+  font-weight: 600; /* Mantiene nitidi i nomi sul fondo scuro. */
+  line-height: 1; /* Tiene insieme le righe di un nome lungo. */
+} /* Conclude la regola del nome del nodo. */
+.detail-page { /* Regola il contenuto delle singole pagine storiche. */
+  width: min(51rem, calc(100% - 3rem)); /* Mantiene una misura di lettura comoda. */
+  margin-inline: auto; /* Centra il testo di approfondimento. */
+  padding-block: clamp(4rem, 10vw, 9rem); /* Dà a ciascuna pagina un respiro da capitolo. */
+} /* Conclude la regola della pagina di dettaglio. */
+.detail-page h1 { /* Regola il titolo di ogni capitolo storico. */
+  max-width: 15ch; /* Mantiene la densità narrativa dei titoli. */
+  margin-bottom: 2rem; /* Separa il titolo dal testo storico. */
+} /* Conclude la regola del titolo della pagina di dettaglio. */
+.detail-page__year { /* Regola l'anno presentato nel flusso del contenuto. */
+  color: var(--brass); /* Usa l'accento cronologico consentito. */
+  font-size: 1.125rem; /* Rende l'anno leggibile senza farlo diventare un sopratitolo. */
+  font-weight: 600; /* Gli attribuisce un peso informativo chiaro. */
+} /* Conclude la regola dell'anno nel dettaglio. */
+.detail-page__lead { /* Regola il primo paragrafo di ogni capitolo. */
+  max-width: 44rem; /* Mantiene un'ampiezza comoda anche per il testo introduttivo. */
+  font-size: 1.25rem; /* Distingue l'apertura dai paragrafi di approfondimento. */
+} /* Conclude la regola del testo introduttivo. */
+.detail-page__image { /* Regola l'immagine evocativa presente in ogni capitolo. */
+  display: block; /* Elimina lo spazio tipografico sotto l'immagine. */
+  width: 100%; /* Adatta l'immagine alla colonna di lettura. */
+  height: clamp(14rem, 33vw, 21rem); /* Mantiene una fascia evocativa ma non dominante. */
+  margin-bottom: 2rem; /* Separa l'immagine dal testo introduttivo. */
+  object-fit: cover; /* Ritaglia l'atlante senza deformarlo. */
+  filter: saturate(0.88) contrast(1.08); /* Mantiene il tono scuro e coerente dell'illustrazione. */
+} /* Conclude la regola dell'immagine del capitolo. */
+.image--theory { object-position: 4% center; } /* Ritaglia la zona di carte e formule per Turing. */
+.image--cipher { object-position: 33% center; } /* Ritaglia la zona della macchina crittoanalitica per Enigma e Bombe. */
+.image--electromechanical { object-position: 42% center; } /* Ritaglia la zona meccanica per il Mark I. */
+.image--vacuum { object-position: 66% center; } /* Ritaglia valvole e pannelli per ENIAC e EDVAC. */
+.image--transistor { object-position: 96% center; } /* Ritaglia l'esperimento a transistor per il nuovo capitolo. */
+.detail-page__rule { /* Disegna un segno lineare tra l'apertura e la riflessione. */
+  width: min(17rem, 55vw); /* Mantiene il segno breve e non decorativo. */
+  height: 1px; /* Mantiene la separazione sottile. */
+  margin-block: 2.5rem; /* Dà aria ai due blocchi di contenuto. */
+  background: var(--brass); /* Riprende il colore del sentiero. */
+} /* Conclude la regola del segno di separazione. */
+.detail-page__question { /* Regola la domanda filosofica di ciascun capitolo. */
+  max-width: 31rem; /* Mantiene la domanda concisa e presente. */
+  font-family: "Cormorant Garamond", Georgia, serif; /* Distingue la domanda dal testo espositivo. */
+  font-size: 2rem; /* Le attribuisce la giusta importanza visiva. */
+  font-style: italic; /* Suggerisce una riflessione ancora aperta. */
+  line-height: 1.1; /* Tiene la domanda come un unico gesto tipografico. */
+} /* Conclude la regola della domanda filosofica. */
+.chapter-nav { /* Organizza i collegamenti avanti e indietro tra i capitoli. */
+  display: flex; /* Dispone i collegamenti su una stessa riga quando possibile. */
+  flex-wrap: wrap; /* Permette ai collegamenti di andare a capo su schermi stretti. */
+  gap: 1.5rem 2.5rem; /* Separa le destinazioni senza renderle pulsanti. */
+  margin-top: 3rem; /* Distanzia la navigazione dal contenuto storico. */
+  padding-top: 1.5rem; /* Aggiunge aria sopra la linea di divisione. */
+  border-top: 1px solid var(--line); /* Mantiene la navigazione separata con una linea sottile. */
+} /* Conclude la regola della navigazione fra capitoli. */
+.sources { /* Regola la sezione finale delle fonti di ogni pagina storica. */
+  margin-top: 4rem; /* La separa con chiarezza dall'interpretazione didattica. */
+  padding-top: 1.5rem; /* Aggiunge spazio sopra le fonti. */
+  border-top: 1px solid var(--line); /* Introduce le fonti con una linea discreta. */
+} /* Conclude la regola della sezione fonti. */
+.sources h2 { /* Regola il titolo della sezione delle fonti. */
+  margin-bottom: 1rem; /* Separa il titolo dall'elenco dei riferimenti. */
+  font-size: 2rem; /* Mantiene il titolo subordinato al capitolo ma leggibile. */
+} /* Conclude la regola del titolo delle fonti. */
+.sources ul { /* Regola l'elenco dei riferimenti. */
+  margin: 0; /* Evita un margine superiore incoerente. */
+  padding-left: 1.2rem; /* Lascia il rientro necessario ai punti elenco. */
+} /* Conclude la regola dell'elenco fonti. */
+.sources li + li { /* Seleziona ogni fonte successiva alla prima. */
+  margin-top: 0.65rem; /* Tiene separati i riferimenti senza appesantirli. */
+} /* Conclude la spaziatura tra le fonti. */
+.question { /* Regola la chiusura didattica della pagina. */
+  padding-block: clamp(4rem, 10vw, 8rem); /* Isola la domanda dal resto dell'esplorazione. */
+  border-top: 1px solid var(--line); /* La introduce con una linea, non con un riquadro. */
+} /* Conclude la regola della domanda. */
+.question h2 { /* Regola l'ampiezza della domanda conclusiva. */
+  max-width: 18ch; /* Tiene la domanda come un invito lento alla riflessione. */
+} /* Conclude la regola della domanda. */
+footer { /* Regola l'area finale delle attribuzioni. */
+  width: min(80rem, calc(100% - 3rem)); /* Allinea il footer alle sezioni principali. */
+  margin-inline: auto; /* Centra il contenuto del footer. */
+  padding-block: 1.5rem 2.5rem; /* Offre spazio sopra e sotto alle attribuzioni. */
+  border-top: 1px solid var(--line); /* Separa il footer con una riga sottile. */
+  color: rgba(229, 224, 211, 0.66); /* Mantiene l'informazione secondaria senza introdurre un colore nuovo. */
+  font-size: 0.875rem; /* Riduce l'enfasi del testo di servizio, restando leggibile. */
+} /* Conclude la regola del footer. */
+footer p { /* Seleziona il solo paragrafo del footer. */
+  margin-bottom: 0; /* Elimina un margine superfluo alla fine della pagina. */
+} /* Conclude la regola del paragrafo del footer. */
+@media (max-width: 44rem) { /* Adatta la mappa agli schermi stretti. */
+  .hero { min-height: 42rem; } /* Riduce l'altezza della scena iniziale su telefoni. */
+  .hero__image { object-position: 66% center; } /* Mantiene la macchina visibile senza sacrificare il testo. */
+  .hero__content { margin: 0 0 3rem 1.5rem; } /* Stringe l'allineamento del testo sul piccolo schermo. */
+  .map__scene { min-height: 68rem; } /* Crea spazio per una cronologia lunga e verticale. */
+  .timeline { height: 68rem; } /* Sincronizza l'elenco con la nuova altezza della mappa. */
+  .timeline::before { content: ""; position: absolute; top: 2rem; bottom: 2rem; left: 1rem; border-left: 1px dashed var(--brass); } /* Sostituisce il sentiero con una traccia verticale leggibile. */
+  .timeline__item { left: 2.5rem; right: 1rem; } /* Allinea tutte le tappe alla traccia verticale. */
+  .timeline__item--one { top: 4%; bottom: auto; } /* Colloca la prima tappa in alto. */
+  .timeline__item--two { top: 36%; } /* Colloca la seconda tappa al centro. */
+  .timeline__item--three { top: 30%; } /* Colloca la terza tappa sotto le prime due. */
+  .timeline__item--four { top: 42%; } /* Colloca il Mark I nella parte centrale della traccia. */
+  .timeline__item--five { top: 54%; } /* Colloca il programma memorizzato dopo il Mark I. */
+  .timeline__item--six { top: 66%; } /* Colloca ENIAC dopo il programma memorizzato. */
+  .timeline__item--seven { top: 78%; } /* Colloca la tappa del transistor prima del Baby. */
+  .timeline__item--eight { top: 90%; } /* Colloca il Baby come tappa più recente. */
+  .timeline__item--nine { top: 96%; } /* Colloca il chip integrato in fondo alla cronologia. */
+  .timeline__item { left: 2.5rem; right: 1rem; } /* Porta tutti i nodi sul lato leggibile della traccia mobile. */
+  .timeline__item--two .timeline__node, .timeline__item--four .timeline__node, .timeline__item--six .timeline__node, .timeline__item--eight .timeline__node { border-right: 0; border-left: 1px solid var(--line); text-align: left; } /* Riporta i nodi sinistri al layout unico mobile. */
+  .timeline__node { width: min(18rem, calc(100vw - 5.5rem)); } /* Mantiene ogni bersaglio di tocco ampio e leggibile. */
+} /* Conclude l'adattamento per telefoni. */
+@media (prefers-reduced-motion: reduce) { /* Rispetta chi chiede di ridurre i movimenti. */
+  html { scroll-behavior: auto; } /* Rimuove lo scorrimento animato. */
+  .timeline__node { transition: none; } /* Rimuove l'animazione di avanzamento dei nodi. */
+} /* Conclude l'adattamento per movimento ridotto. */

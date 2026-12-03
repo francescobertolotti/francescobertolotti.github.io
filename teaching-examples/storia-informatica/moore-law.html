@@ -1,0 +1,34 @@
+<!doctype html> <!-- Dichiara il documento come HTML5. -->
+<html lang="it"> <!-- Imposta l'italiano come lingua della pagina. -->
+<head> <!-- Inizia i metadati della pagina. -->
+  <meta charset="utf-8"> <!-- Permette la corretta resa dei caratteri italiani. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adatta il layout ai dispositivi mobili. -->
+  <meta name="description" content="La legge di Moore, transistor e processori multicore."> <!-- Riassume il capitolo per l'indicizzazione. -->
+  <title>1965 — La crescita della potenza computazionale</title> <!-- Definisce il testo della scheda del browser. -->
+  <link rel="stylesheet" href="styles.css"> <!-- Collega il foglio di stile condiviso. -->
+</head> <!-- Conclude i metadati della pagina. -->
+<body> <!-- Inizia il contenuto visibile. -->
+  <main class="detail-page" id="contenuto"> <!-- Racchiude il capitolo storico. -->
+    <img class="detail-page__image" src="pics/moore-processor-trends.jpg" alt="Grafico dei trend dei microprocessori dal 1970 al 2020: transistor, prestazioni, frequenza, potenza e core logici."> <!-- Mostra il grafico fornito sui trend dei processori. -->
+    <h1>La crescita della potenza computazionale</h1> <!-- Espone l'idea centrale del capitolo. -->
+    <p class="detail-page__year">1965</p> <!-- Colloca il capitolo nel tempo. -->
+    <p class="detail-page__lead">Nel 1965 Gordon Moore osservò che il numero di componenti integrabili su un chip stava crescendo rapidamente. L'osservazione, poi resa celebre come “legge di Moore”, diventa una bussola per leggere decenni di miniaturizzazione.</p> <!-- Presenta la legge come osservazione storica. -->
+    <p>Nel grafico, i triangoli rosa mostrano la crescita del numero di transistor: il chip contiene sempre più elementi di commutazione. Per anni aumentano anche frequenza e prestazioni di un singolo flusso di istruzioni.</p> <!-- Guida la lettura delle curve in crescita. -->
+    <p>Dalla metà degli anni Duemila la frequenza si stabilizza: calore e consumo rendono difficile continuare a far correre un solo processore sempre più veloce. I punti neri — il numero di core logici — iniziano allora a salire.</p> <!-- Spiega la fine della scalatura in frequenza e la crescita del multicore. -->
+    <p>La crescita passa dalla velocità di un singolo esecutore alla cooperazione fra più esecutori sullo stesso chip. Il problema diventa quindi anche software: coordinare lavoro, memoria e tempi di molti processori.</p> <!-- Collega chip, potenza e parallelismo. -->
+    <div class="detail-page__rule" aria-hidden="true"></div> <!-- Separa il racconto storico dalla domanda di discussione. -->
+    <p class="detail-page__question">Se la potenza cresce grazie al coordinamento, dove finisce la macchina e dove comincia l'organizzazione?</p> <!-- Propone una domanda per il seminario. -->
+    <nav class="chapter-nav" aria-label="Navigazione cronologica"> <!-- Offre i passaggi disponibili tra i capitoli. -->
+      <a class="text-link" href="index.html#mappa">Torna alla mappa</a> <!-- Riporta sempre alla mappa cronologica principale. -->
+      <a class="text-link" href="integrated-circuit.html">Torna al chip integrato</a> <!-- Porta al capitolo precedente. -->
+    </nav> <!-- Conclude la navigazione tra capitoli. -->
+    <section class="sources" aria-labelledby="fonti"> <!-- Inizia la sezione finale delle fonti. -->
+      <h2 id="fonti">Fonti</h2> <!-- Nomina la sezione richiesta alla fine della pagina. -->
+      <ul> <!-- Elenca i riferimenti usati per questo capitolo. -->
+        <li><a class="source-link" href="https://raw.githubusercontent.com/dendibakh/perf-book/main/img/intro/50-years-processor-trend.png">50 Years of Microprocessor Trends</a></li> <!-- Indica la fonte del grafico usato nella pagina. -->
+        <li><a class="source-link" href="https://www.intel.com/content/www/us/en/history/museum-gordon-moore-law.html">Intel — Moore's Law</a></li> <!-- Offre il contesto storico dell'osservazione di Gordon Moore. -->
+      </ul> <!-- Conclude l'elenco delle fonti. -->
+    </section> <!-- Conclude la sezione delle fonti. -->
+  </main> <!-- Conclude il contenuto principale. -->
+</body> <!-- Conclude il contenuto visibile. -->
+</html> <!-- Conclude il documento HTML. -->
